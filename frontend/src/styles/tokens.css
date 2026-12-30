@@ -1,0 +1,45 @@
+:root {
+  color-scheme: dark;
+
+  /* Neutral dark SOC palette — restrained, high-contrast, no decorative glows */
+  --bg-canvas: #0d1117;
+  --bg-surface: #151b23;
+  --bg-elevated: #1c2430;
+  --bg-hover: #212b38;
+
+  --border-subtle: #283342;
+  --border-strong: #39485d;
+
+  --text-primary: #e6edf3;
+  --text-secondary: #9fb0c3;
+  --text-muted: #76889e;
+
+  --accent-primary: #4c8eda;
+  --accent-hover: #609ee6;
+
+  /* Semantic status colors (reusable for future severity/status badges) */
+  --status-ok-bg: rgba(46, 160, 67, 0.14);
+  --status-ok-fg: #66d17a;
+  --status-ok-border: rgba(46, 160, 67, 0.4);
+
+  --status-warn-bg: rgba(210, 153, 34, 0.14);
+  --status-warn-fg: #e6b84c;
+  --status-warn-border: rgba(210, 153, 34, 0.42);
+
+  --status-err-bg: rgba(248, 81, 73, 0.14);
+  --status-err-fg: #ff8078;
+  --status-err-border: rgba(248, 81, 73, 0.42);
+
+  --status-neutral-bg: rgba(139, 148, 158, 0.14);
+  --status-neutral-fg: #b1bac4;
+  --status-neutral-border: rgba(139, 148, 158, 0.35);
+
+  /* Typography & spacing */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+
+  --sidebar-width: 232px;
+  --header-height: 58px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+}

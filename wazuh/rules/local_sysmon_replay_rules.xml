@@ -1,0 +1,89 @@
+<!--
+  Custom Wazuh rules for replayed historical Sysmon JSONL events (T1003.001 lab).
+  Rule ID range: 100100 - 100199
+
+  IMPORTANT:
+  - Kept strictly separate from stock Wazuh rules in /var/ossec/ruleset/rules/.
+  - Targets file-based JSON ingestion (`decoded_as: json`), NOT native
+    Windows Event Channel ingestion (`decoded_as: windows_eventchannel`).
+  - Preserves original `win.system.*` and `win.eventdata.*` fields in alerts
+    (no_full_log is intentionally omitted).
+-->
+
+<group name="sysmon_replay,windows_replay,">
+
+  <!-- Base rule: replayed Microsoft-Windows-Sysmon/Operational JSON events -->
+  <rule id="100100" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="win.system.channel">^Microsoft-Windows-Sysmon/Operational$</field>
+    <field name="win.system.providerName">^Microsoft-Windows-Sysmon$</field>
+    <description>Sysmon Replay - Microsoft-Windows-Sysmon/Operational JSON event</description>
+  </rule>
+
+  <!-- Event ID 10 (ProcessAccess) grouping -->
+  <rule id="100110" level="0">
+    <if_sid>100100</if_sid>
+    <field name="win.system.eventID">^10$</field>
+    <description>Sysmon Replay - Event 10: ProcessAccess $(win.eventdata.sourceImage) -> $(win.eventdata.targetImage)</description>
+    <group>sysmon_replay_eid10,</group>
+  </rule>
+
+  <!-- Event ID 10 targeting LSASS (default low-severity informational baseline) -->
+  <rule id="100112" level="3">
+    <if_sid>100110</if_sid>
+    <field name="win.eventdata.targetImage" type="pcre2">(?i)\\lsass\.exe$</field>
+    <description>Sysmon Replay - Event 10: LSASS accessed by $(win.eventdata.sourceImage) (access $(win.eventdata.grantedAccess))</description>
+    <group>sysmon_replay_lsass,</group>
+  </rule>
+
+  <!-- Routine OS process accessing LSASS with limited/typical rights -->
+  <rule id="100113" level="3">
+    <if_sid>100112</if_sid>
+    <field name="win.eventdata.sourceImage" type="pcre2">(?i)^C:\\Windows\\system32\\(svchost|services|wininit|csrss)\.exe$</field>
+    <field name="win.eventdata.grantedAccess" type="pcre2">(?i)^0x(1400|1000|100000|1000000)$</field>
+    <description>Sysmon Replay - Event 10: Routine OS LSASS access by $(win.eventdata.sourceImage) ($(win.eventdata.grantedAccess))</description>
+    <group>sysmon_replay_lsass_routine,</group>
+  </rule>
+
+  <!-- Dual-use or atypical system process accessing LSASS with high/read rights -->
+  <rule id="100114" level="7">
+    <if_sid>100112</if_sid>
+    <field name="win.eventdata.sourceImage" type="pcre2">(?i)^C:\\Windows\\system32\\(taskmgr|wininit|csrss|svchost|services)\.exe$</field>
+    <field name="win.eventdata.grantedAccess" type="pcre2">(?i)^0x(1fffff|1410|1010|1438|143a|40)$</field>
+    <description>Sysmon Replay - Event 10: Elevated/dual-use LSASS access by $(win.eventdata.sourceImage) ($(win.eventdata.grantedAccess)) - analyst review</description>
+    <group>sysmon_replay_lsass_review,</group>
+  </rule>
+
+  <!-- Suspicious non-routine process accessing LSASS with read/all-access rights -->
+  <rule id="100115" level="12">
+    <if_sid>100112</if_sid>
+    <field name="win.eventdata.sourceImage" type="pcre2" negate="yes">(?i)^C:\\Windows\\system32\\(taskmgr|wininit|csrss|svchost|services)\.exe$</field>
+    <field name="win.eventdata.grantedAccess" type="pcre2">(?i)^0x(1fffff|1410|1010|1438|143a|40)$</field>
+    <description>Sysmon Replay - Event 10: Suspicious LSASS access by $(win.eventdata.sourceImage) ($(win.eventdata.grantedAccess)) - possible credential dumping</description>
+    <mitre>
+      <id>T1003.001</id>
+    </mitre>
+    <group>sysmon_replay_lsass_suspicious,credential_access,</group>
+  </rule>
+
+  <!-- Event ID 8 (CreateRemoteThread) grouping -->
+  <rule id="100120" level="0">
+    <if_sid>100100</if_sid>
+    <field name="win.system.eventID">^8$</field>
+    <description>Sysmon Replay - Event 8: CreateRemoteThread $(win.eventdata.sourceImage) -> $(win.eventdata.targetImage)</description>
+    <group>sysmon_replay_eid8,</group>
+  </rule>
+
+  <!-- Event ID 8 (CreateRemoteThread) targeting LSASS -->
+  <rule id="100122" level="12">
+    <if_sid>100120</if_sid>
+    <field name="win.eventdata.targetImage" type="pcre2">(?i)\\lsass\.exe$</field>
+    <description>Sysmon Replay - Event 8: Remote thread created in LSASS by $(win.eventdata.sourceImage) (StartModule: $(win.eventdata.startModule), StartFunction: $(win.eventdata.startFunction))</description>
+    <mitre>
+      <id>T1003.001</id>
+      <id>T1055</id>
+    </mitre>
+    <group>sysmon_replay_eid8_lsass,process_injection,</group>
+  </rule>
+
+</group>

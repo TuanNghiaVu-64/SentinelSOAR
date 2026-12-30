@@ -1,0 +1,1023 @@
+{
+  "audit_phase": "3.5",
+  "audit_mode": "offline_read_only",
+  "dataset_path": "C:\\Projects\\attack_data\\datasets\\attack_techniques\\T1003.001\\atomic_red_team\\windows-sysmon.log",
+  "dataset_total_events": 7960,
+  "total_raw_lines": 7974,
+  "parsed_count": 7960,
+  "failed_count": 0,
+  "single_line_events": 7956,
+  "multiline_events": 4,
+  "duplicate_xml_fingerprints": 0,
+  "duplicate_computer_record_ids": 0,
+  "computers": {
+    "win-dc-807.attackrange.local": 7171,
+    "win-dc-262.attackrange.local": 789
+  },
+  "event_id_counts": {
+    "1": 421,
+    "3": 31,
+    "4": 2,
+    "5": 2,
+    "6": 8,
+    "8": 37,
+    "10": 6909,
+    "11": 382,
+    "12": 8,
+    "13": 59,
+    "16": 1,
+    "22": 100
+  },
+  "field_coverage": {
+    "1": {
+      "event_count": 421,
+      "key_fields": {
+        "Image": {
+          "present": 421,
+          "expected": 421,
+          "non_empty_non_dash": 421,
+          "dash": 0,
+          "empty": 0
+        },
+        "CommandLine": {
+          "present": 421,
+          "expected": 421,
+          "non_empty_non_dash": 421,
+          "dash": 0,
+          "empty": 0
+        },
+        "ParentImage": {
+          "present": 421,
+          "expected": 421,
+          "non_empty_non_dash": 421,
+          "dash": 0,
+          "empty": 0
+        },
+        "ParentCommandLine": {
+          "present": 421,
+          "expected": 421,
+          "non_empty_non_dash": 419,
+          "dash": 2,
+          "empty": 0
+        },
+        "ProcessId": {
+          "present": 421,
+          "expected": 421,
+          "non_empty_non_dash": 421,
+          "dash": 0,
+          "empty": 0
+        },
+        "ParentProcessId": {
+          "present": 421,
+          "expected": 421,
+          "non_empty_non_dash": 421,
+          "dash": 0,
+          "empty": 0
+        },
+        "User": {
+          "present": 421,
+          "expected": 421,
+          "non_empty_non_dash": 421,
+          "dash": 0,
+          "empty": 0
+        },
+        "Hashes": {
+          "present": 421,
+          "expected": 421,
+          "non_empty_non_dash": 421,
+          "dash": 0,
+          "empty": 0
+        },
+        "ProcessGuid": {
+          "present": 421,
+          "expected": 421,
+          "non_empty_non_dash": 421,
+          "dash": 0,
+          "empty": 0
+        },
+        "ParentProcessGuid": {
+          "present": 421,
+          "expected": 421,
+          "non_empty_non_dash": 421,
+          "dash": 0,
+          "empty": 0
+        }
+      }
+    },
+    "3": {
+      "event_count": 31,
+      "key_fields": {
+        "Image": {
+          "present": 31,
+          "expected": 31,
+          "non_empty_non_dash": 31,
+          "dash": 0,
+          "empty": 0
+        },
+        "DestinationIp": {
+          "present": 31,
+          "expected": 31,
+          "non_empty_non_dash": 31,
+          "dash": 0,
+          "empty": 0
+        },
+        "DestinationPort": {
+          "present": 31,
+          "expected": 31,
+          "non_empty_non_dash": 31,
+          "dash": 0,
+          "empty": 0
+        },
+        "Protocol": {
+          "present": 31,
+          "expected": 31,
+          "non_empty_non_dash": 31,
+          "dash": 0,
+          "empty": 0
+        },
+        "SourceIp": {
+          "present": 31,
+          "expected": 31,
+          "non_empty_non_dash": 31,
+          "dash": 0,
+          "empty": 0
+        },
+        "SourcePort": {
+          "present": 31,
+          "expected": 31,
+          "non_empty_non_dash": 31,
+          "dash": 0,
+          "empty": 0
+        },
+        "Initiated": {
+          "present": 31,
+          "expected": 31,
+          "non_empty_non_dash": 31,
+          "dash": 0,
+          "empty": 0
+        }
+      }
+    },
+    "4": {
+      "event_count": 2,
+      "key_fields": {
+        "UtcTime": {
+          "present": 2,
+          "expected": 2,
+          "non_empty_non_dash": 2,
+          "dash": 0,
+          "empty": 0
+        },
+        "State": {
+          "present": 2,
+          "expected": 2,
+          "non_empty_non_dash": 2,
+          "dash": 0,
+          "empty": 0
+        },
+        "Version": {
+          "present": 2,
+          "expected": 2,
+          "non_empty_non_dash": 2,
+          "dash": 0,
+          "empty": 0
+        },
+        "SchemaVersion": {
+          "present": 2,
+          "expected": 2,
+          "non_empty_non_dash": 2,
+          "dash": 0,
+          "empty": 0
+        }
+      }
+    },
+    "5": {
+      "event_count": 2,
+      "key_fields": {
+        "Image": {
+          "present": 2,
+          "expected": 2,
+          "non_empty_non_dash": 2,
+          "dash": 0,
+          "empty": 0
+        },
+        "ProcessId": {
+          "present": 2,
+          "expected": 2,
+          "non_empty_non_dash": 2,
+          "dash": 0,
+          "empty": 0
+        },
+        "ProcessGuid": {
+          "present": 2,
+          "expected": 2,
+          "non_empty_non_dash": 2,
+          "dash": 0,
+          "empty": 0
+        },
+        "UtcTime": {
+          "present": 2,
+          "expected": 2,
+          "non_empty_non_dash": 2,
+          "dash": 0,
+          "empty": 0
+        }
+      }
+    },
+    "6": {
+      "event_count": 8,
+      "key_fields": {
+        "ImageLoaded": {
+          "present": 8,
+          "expected": 8,
+          "non_empty_non_dash": 8,
+          "dash": 0,
+          "empty": 0
+        },
+        "Hashes": {
+          "present": 8,
+          "expected": 8,
+          "non_empty_non_dash": 8,
+          "dash": 0,
+          "empty": 0
+        },
+        "Signed": {
+          "present": 8,
+          "expected": 8,
+          "non_empty_non_dash": 8,
+          "dash": 0,
+          "empty": 0
+        },
+        "Signature": {
+          "present": 8,
+          "expected": 8,
+          "non_empty_non_dash": 8,
+          "dash": 0,
+          "empty": 0
+        },
+        "SignatureStatus": {
+          "present": 8,
+          "expected": 8,
+          "non_empty_non_dash": 8,
+          "dash": 0,
+          "empty": 0
+        }
+      }
+    },
+    "8": {
+      "event_count": 37,
+      "key_fields": {
+        "SourceImage": {
+          "present": 37,
+          "expected": 37,
+          "non_empty_non_dash": 37,
+          "dash": 0,
+          "empty": 0
+        },
+        "TargetImage": {
+          "present": 37,
+          "expected": 37,
+          "non_empty_non_dash": 37,
+          "dash": 0,
+          "empty": 0
+        },
+        "StartAddress": {
+          "present": 37,
+          "expected": 37,
+          "non_empty_non_dash": 37,
+          "dash": 0,
+          "empty": 0
+        },
+        "StartModule": {
+          "present": 37,
+          "expected": 37,
+          "non_empty_non_dash": 0,
+          "dash": 37,
+          "empty": 0
+        },
+        "StartFunction": {
+          "present": 37,
+          "expected": 37,
+          "non_empty_non_dash": 0,
+          "dash": 37,
+          "empty": 0
+        },
+        "SourceProcessGuid": {
+          "present": 37,
+          "expected": 37,
+          "non_empty_non_dash": 37,
+          "dash": 0,
+          "empty": 0
+        },
+        "TargetProcessGuid": {
+          "present": 37,
+          "expected": 37,
+          "non_empty_non_dash": 37,
+          "dash": 0,
+          "empty": 0
+        },
+        "NewThreadId": {
+          "present": 37,
+          "expected": 37,
+          "non_empty_non_dash": 37,
+          "dash": 0,
+          "empty": 0
+        }
+      }
+    },
+    "10": {
+      "event_count": 6909,
+      "key_fields": {
+        "SourceImage": {
+          "present": 6909,
+          "expected": 6909,
+          "non_empty_non_dash": 6909,
+          "dash": 0,
+          "empty": 0
+        },
+        "TargetImage": {
+          "present": 6909,
+          "expected": 6909,
+          "non_empty_non_dash": 6909,
+          "dash": 0,
+          "empty": 0
+        },
+        "GrantedAccess": {
+          "present": 6909,
+          "expected": 6909,
+          "non_empty_non_dash": 6909,
+          "dash": 0,
+          "empty": 0
+        },
+        "CallTrace": {
+          "present": 6909,
+          "expected": 6909,
+          "non_empty_non_dash": 6909,
+          "dash": 0,
+          "empty": 0
+        },
+        "SourceProcessGUID": {
+          "present": 6909,
+          "expected": 6909,
+          "non_empty_non_dash": 6909,
+          "dash": 0,
+          "empty": 0
+        },
+        "TargetProcessGUID": {
+          "present": 6909,
+          "expected": 6909,
+          "non_empty_non_dash": 6909,
+          "dash": 0,
+          "empty": 0
+        },
+        "SourceProcessId": {
+          "present": 6909,
+          "expected": 6909,
+          "non_empty_non_dash": 6909,
+          "dash": 0,
+          "empty": 0
+        },
+        "TargetProcessId": {
+          "present": 6909,
+          "expected": 6909,
+          "non_empty_non_dash": 6909,
+          "dash": 0,
+          "empty": 0
+        }
+      }
+    },
+    "11": {
+      "event_count": 382,
+      "key_fields": {
+        "Image": {
+          "present": 382,
+          "expected": 382,
+          "non_empty_non_dash": 382,
+          "dash": 0,
+          "empty": 0
+        },
+        "TargetFilename": {
+          "present": 382,
+          "expected": 382,
+          "non_empty_non_dash": 382,
+          "dash": 0,
+          "empty": 0
+        },
+        "CreationUtcTime": {
+          "present": 382,
+          "expected": 382,
+          "non_empty_non_dash": 382,
+          "dash": 0,
+          "empty": 0
+        },
+        "ProcessId": {
+          "present": 382,
+          "expected": 382,
+          "non_empty_non_dash": 382,
+          "dash": 0,
+          "empty": 0
+        },
+        "ProcessGuid": {
+          "present": 382,
+          "expected": 382,
+          "non_empty_non_dash": 382,
+          "dash": 0,
+          "empty": 0
+        }
+      }
+    },
+    "12": {
+      "event_count": 8,
+      "key_fields": {
+        "EventType": {
+          "present": 8,
+          "expected": 8,
+          "non_empty_non_dash": 8,
+          "dash": 0,
+          "empty": 0
+        },
+        "Image": {
+          "present": 8,
+          "expected": 8,
+          "non_empty_non_dash": 8,
+          "dash": 0,
+          "empty": 0
+        },
+        "TargetObject": {
+          "present": 8,
+          "expected": 8,
+          "non_empty_non_dash": 8,
+          "dash": 0,
+          "empty": 0
+        },
+        "ProcessId": {
+          "present": 8,
+          "expected": 8,
+          "non_empty_non_dash": 8,
+          "dash": 0,
+          "empty": 0
+        },
+        "ProcessGuid": {
+          "present": 8,
+          "expected": 8,
+          "non_empty_non_dash": 8,
+          "dash": 0,
+          "empty": 0
+        }
+      }
+    },
+    "13": {
+      "event_count": 59,
+      "key_fields": {
+        "EventType": {
+          "present": 59,
+          "expected": 59,
+          "non_empty_non_dash": 59,
+          "dash": 0,
+          "empty": 0
+        },
+        "Image": {
+          "present": 59,
+          "expected": 59,
+          "non_empty_non_dash": 59,
+          "dash": 0,
+          "empty": 0
+        },
+        "TargetObject": {
+          "present": 59,
+          "expected": 59,
+          "non_empty_non_dash": 59,
+          "dash": 0,
+          "empty": 0
+        },
+        "Details": {
+          "present": 59,
+          "expected": 59,
+          "non_empty_non_dash": 59,
+          "dash": 0,
+          "empty": 0
+        },
+        "ProcessId": {
+          "present": 59,
+          "expected": 59,
+          "non_empty_non_dash": 59,
+          "dash": 0,
+          "empty": 0
+        },
+        "ProcessGuid": {
+          "present": 59,
+          "expected": 59,
+          "non_empty_non_dash": 59,
+          "dash": 0,
+          "empty": 0
+        }
+      }
+    },
+    "16": {
+      "event_count": 1,
+      "key_fields": {
+        "UtcTime": {
+          "present": 1,
+          "expected": 1,
+          "non_empty_non_dash": 1,
+          "dash": 0,
+          "empty": 0
+        },
+        "Configuration": {
+          "present": 1,
+          "expected": 1,
+          "non_empty_non_dash": 1,
+          "dash": 0,
+          "empty": 0
+        },
+        "ConfigurationFileHash": {
+          "present": 1,
+          "expected": 1,
+          "non_empty_non_dash": 1,
+          "dash": 0,
+          "empty": 0
+        }
+      }
+    },
+    "22": {
+      "event_count": 100,
+      "key_fields": {
+        "Image": {
+          "present": 100,
+          "expected": 100,
+          "non_empty_non_dash": 100,
+          "dash": 0,
+          "empty": 0
+        },
+        "QueryName": {
+          "present": 100,
+          "expected": 100,
+          "non_empty_non_dash": 100,
+          "dash": 0,
+          "empty": 0
+        },
+        "QueryStatus": {
+          "present": 100,
+          "expected": 100,
+          "non_empty_non_dash": 100,
+          "dash": 0,
+          "empty": 0
+        },
+        "QueryResults": {
+          "present": 100,
+          "expected": 100,
+          "non_empty_non_dash": 89,
+          "dash": 11,
+          "empty": 0
+        },
+        "ProcessId": {
+          "present": 100,
+          "expected": 100,
+          "non_empty_non_dash": 100,
+          "dash": 0,
+          "empty": 0
+        },
+        "ProcessGuid": {
+          "present": 100,
+          "expected": 100,
+          "non_empty_non_dash": 100,
+          "dash": 0,
+          "empty": 0
+        }
+      }
+    }
+  },
+  "rule_coverage": {
+    "method": "wazuh-logtest v4.14.9 (all 7,960 events evaluated offline in 500-event chunks)",
+    "elapsed_seconds": 36.25,
+    "decoder_counts": {
+      "json": 7960
+    },
+    "non_custom_rule_matches": 0,
+    "rule_counts": [
+      {
+        "rule_id": "100110",
+        "level": 0,
+        "alert_generated": false,
+        "count": 6746
+      },
+      {
+        "rule_id": "100100",
+        "level": 0,
+        "alert_generated": false,
+        "count": 1014
+      },
+      {
+        "rule_id": "100113",
+        "level": 3,
+        "alert_generated": true,
+        "count": 103
+      },
+      {
+        "rule_id": "100115",
+        "level": 12,
+        "alert_generated": true,
+        "count": 52
+      },
+      {
+        "rule_id": "100122",
+        "level": 12,
+        "alert_generated": true,
+        "count": 37
+      },
+      {
+        "rule_id": "100114",
+        "level": 7,
+        "alert_generated": true,
+        "count": 5
+      },
+      {
+        "rule_id": "100112",
+        "level": 3,
+        "alert_generated": true,
+        "count": 3
+      }
+    ],
+    "eid_rule_matrix": {
+      "1": {
+        "100100:lvl0": 421
+      },
+      "3": {
+        "100100:lvl0": 31
+      },
+      "4": {
+        "100100:lvl0": 2
+      },
+      "5": {
+        "100100:lvl0": 2
+      },
+      "6": {
+        "100100:lvl0": 8
+      },
+      "8": {
+        "100122:lvl12": 37
+      },
+      "10": {
+        "100110:lvl0": 6746,
+        "100113:lvl3": 103,
+        "100115:lvl12": 52,
+        "100114:lvl7": 5,
+        "100112:lvl3": 3
+      },
+      "11": {
+        "100100:lvl0": 382
+      },
+      "12": {
+        "100100:lvl0": 8
+      },
+      "13": {
+        "100100:lvl0": 59
+      },
+      "16": {
+        "100100:lvl0": 1
+      },
+      "22": {
+        "100100:lvl0": 100
+      }
+    }
+  },
+  "classification_totals": {
+    "alerts_generated_level_ge_3": 200,
+    "high_severity_detections_level_12": 89,
+    "medium_review_alerts_level_7": 5,
+    "low_informational_alerts_level_3": 106,
+    "suppressed_level_0": 7760,
+    "non_lsass_eid10_suppressed_level_0": 6746,
+    "other_event_ids_unclassified_level_0": 1014,
+    "note_live_verified_count": 3,
+    "note_level_0": "Level-0 events include both routine/contextual telemetry and unalerted suspicious EID 1/3/11/13 events listed under potential_missed_detection_findings."
+  },
+  "uncertain_findings": [
+    {
+      "event_id": "10",
+      "record_id": "1122",
+      "computer": "win-dc-807.attackrange.local",
+      "rule_fired": "100115 (level 12, T1003.001)",
+      "reason": "powershell.exe accessed lsass.exe with 0x1410 at boot time via System.ni.dll + UNKNOWN() (no dbgcore/comsvcs, before Atomic Red Team execution)."
+    },
+    {
+      "event_id": "10",
+      "record_id": "204850, 205111",
+      "computer": "win-dc-262.attackrange.local",
+      "rule_fired": "100114 (level 7)",
+      "reason": "taskmgr.exe UI access immediately preceding Task Manager dump (RID 205113)."
+    },
+    {
+      "event_id": "1",
+      "record_id": "55 events (-EncodedCommand)",
+      "computer": "win-dc-807.attackrange.local",
+      "rule_fired": "100100 (level 0)",
+      "reason": "Not decoded in this audit; mix of Attack Range automation and Atomic Red Team wrappers."
+    }
+  ],
+  "potential_false_positive_findings": [
+    {
+      "rule_id": "100114",
+      "level": 7,
+      "count": 2,
+      "record_ids": [
+        "721",
+        "722"
+      ],
+      "detail": "wininit.exe and csrss.exe accessing lsass.exe with 0x1fffff during OS process creation at boot (same millisecond as EID 1 RID 720)."
+    },
+    {
+      "rule_id": "100115",
+      "level": 12,
+      "count": 1,
+      "record_ids": [
+        "1122"
+      ],
+      "detail": "powershell.exe accessing lsass.exe with 0x1410 via .NET JIT shortly after boot without dbgcore/comsvcs markers."
+    },
+    {
+      "rule_id": "100113",
+      "level": 3,
+      "count": 103,
+      "record_ids": [
+        "924 (sample)"
+      ],
+      "detail": "Routine OS LSASS access (svchost/services/wininit) generates 103 level-3 alert records when manager log_alert_level=3; noisy for dashboards unless filtered or lowered."
+    }
+  ],
+  "potential_missed_detection_findings": [
+    {
+      "event_id": "10",
+      "rule_id": "100114 (under-classified)",
+      "count": 1,
+      "record_ids": [
+        "205113"
+      ],
+      "detail": "taskmgr.exe LSASS memory dump (0x1fffff + dbgcore.DLL CallTrace + lsass (2).DMP) only raises level 7 with no MITRE T1003.001 tag."
+    },
+    {
+      "event_id": "1",
+      "rule_id": "100100 (level 0)",
+      "count": 1,
+      "record_ids": [
+        "5581"
+      ],
+      "detail": "mimikatz.exe offline minidump credential extraction (sekurlsa::minidump + logonpasswords) does not trigger EID 10 LSASS access."
+    },
+    {
+      "event_id": "1",
+      "rule_id": "100100 (level 0)",
+      "count": 1,
+      "record_ids": [
+        "5608"
+      ],
+      "detail": "pypykatz live lsa execution appears in EID 1 only (no matching EID 10 event captured)."
+    },
+    {
+      "event_id": "1",
+      "rule_id": "100100 (level 0)",
+      "count": 9,
+      "record_ids": [
+        "5118",
+        "5392",
+        "5419",
+        "5535",
+        "5561",
+        "180173",
+        "180184",
+        "180223",
+        "180234"
+      ],
+      "detail": "Direct credential-dumping command lines (wce, procdump, notprocdump, rundll32 comsvcs MiniDump, Outflank-Dumpert) have no EID 1 rule coverage."
+    },
+    {
+      "event_id": "11",
+      "rule_id": "100100 (level 0)",
+      "count": 6,
+      "record_ids": [
+        "5434",
+        "5575",
+        "5578",
+        "180194",
+        "180244",
+        "205112"
+      ],
+      "detail": "LSASS memory dump files created (.dmp/.DMP) have no EID 11 alert rule."
+    },
+    {
+      "event_id": "13",
+      "rule_id": "100100 (level 0)",
+      "count": 7,
+      "record_ids": [
+        "5146",
+        "5416",
+        "5432",
+        "180181",
+        "180192",
+        "180231",
+        "180242"
+      ],
+      "detail": "WCESERVICE ImagePath in AppData\\Temp and ProcDump EulaAccepted registry writes have no EID 13 rule coverage."
+    },
+    {
+      "event_id": "1 / 3 / 11",
+      "rule_id": "100100 (level 0)",
+      "count": 4,
+      "record_ids": [
+        "1019",
+        "1140",
+        "1141",
+        "EID3:10.0.1.12:7010"
+      ],
+      "detail": "Masquerading C2 binary C:\\Users\\Public\\splunkd.exe (and sandcat.exe) unrelated to T1003.001 has no alert coverage."
+    }
+  ],
+  "final_readiness_status": "READY AFTER REQUIRED FIXES",
+  "lsass_eid10_outcomes": [
+    {
+      "rule_id": "100113",
+      "level": 3,
+      "source_image": "C:\\Windows\\system32\\svchost.exe",
+      "granted_access": "0x1400",
+      "computer": "win-dc-807.attackrange.local",
+      "count": 98
+    },
+    {
+      "rule_id": "100115",
+      "level": 12,
+      "source_image": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\644c305e-30f4-470b-b616-d924c3206d1d.exe",
+      "granted_access": "0x1fffff",
+      "computer": "win-dc-807.attackrange.local",
+      "count": 38
+    },
+    {
+      "rule_id": "100113",
+      "level": 3,
+      "source_image": "C:\\Windows\\system32\\svchost.exe",
+      "granted_access": "0x1000",
+      "computer": "win-dc-807.attackrange.local",
+      "count": 2
+    },
+    {
+      "rule_id": "100115",
+      "level": 12,
+      "source_image": "C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\procdump64.exe",
+      "granted_access": "0x1fffff",
+      "computer": "win-dc-807.attackrange.local",
+      "count": 2
+    },
+    {
+      "rule_id": "100115",
+      "level": 12,
+      "source_image": "C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\Outflank-Dumpert.exe",
+      "granted_access": "0x1fffff",
+      "computer": "win-dc-807.attackrange.local",
+      "count": 2
+    },
+    {
+      "rule_id": "100115",
+      "level": 12,
+      "source_image": "C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\procdump64.exe",
+      "granted_access": "0x1fffff",
+      "computer": "win-dc-262.attackrange.local",
+      "count": 2
+    },
+    {
+      "rule_id": "100115",
+      "level": 12,
+      "source_image": "C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\notprocdump64.exe",
+      "granted_access": "0x1fffff",
+      "computer": "win-dc-262.attackrange.local",
+      "count": 2
+    },
+    {
+      "rule_id": "100112",
+      "level": 3,
+      "source_image": "C:\\Windows\\system32\\taskmgr.exe",
+      "granted_access": "0x1000",
+      "computer": "win-dc-262.attackrange.local",
+      "count": 2
+    },
+    {
+      "rule_id": "100114",
+      "level": 7,
+      "source_image": "C:\\Windows\\system32\\taskmgr.exe",
+      "granted_access": "0x1fffff",
+      "computer": "win-dc-262.attackrange.local",
+      "count": 2
+    },
+    {
+      "rule_id": "100113",
+      "level": 3,
+      "source_image": "C:\\Windows\\system32\\services.exe",
+      "granted_access": "0x1000",
+      "computer": "win-dc-807.attackrange.local",
+      "count": 1
+    },
+    {
+      "rule_id": "100113",
+      "level": 3,
+      "source_image": "C:\\Windows\\system32\\wininit.exe",
+      "granted_access": "0x1000000",
+      "computer": "win-dc-807.attackrange.local",
+      "count": 1
+    },
+    {
+      "rule_id": "100114",
+      "level": 7,
+      "source_image": "C:\\Windows\\system32\\csrss.exe",
+      "granted_access": "0x1fffff",
+      "computer": "win-dc-807.attackrange.local",
+      "count": 1
+    },
+    {
+      "rule_id": "100114",
+      "level": 7,
+      "source_image": "C:\\Windows\\system32\\wininit.exe",
+      "granted_access": "0x1fffff",
+      "computer": "win-dc-807.attackrange.local",
+      "count": 1
+    },
+    {
+      "rule_id": "100113",
+      "level": 3,
+      "source_image": "C:\\Windows\\system32\\svchost.exe",
+      "granted_access": "0x100000",
+      "computer": "win-dc-807.attackrange.local",
+      "count": 1
+    },
+    {
+      "rule_id": "100115",
+      "level": 12,
+      "source_image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "granted_access": "0x1410",
+      "computer": "win-dc-807.attackrange.local",
+      "count": 1
+    },
+    {
+      "rule_id": "100115",
+      "level": 12,
+      "source_image": "C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\procdump.exe",
+      "granted_access": "0x1fffff",
+      "computer": "win-dc-807.attackrange.local",
+      "count": 1
+    },
+    {
+      "rule_id": "100115",
+      "level": 12,
+      "source_image": "C:\\Windows\\System32\\rundll32.exe",
+      "granted_access": "0x1fffff",
+      "computer": "win-dc-807.attackrange.local",
+      "count": 1
+    },
+    {
+      "rule_id": "100115",
+      "level": 12,
+      "source_image": "C:\\Windows\\System32\\rundll32.exe",
+      "granted_access": "0x1410",
+      "computer": "win-dc-807.attackrange.local",
+      "count": 1
+    },
+    {
+      "rule_id": "100115",
+      "level": 12,
+      "source_image": "C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\procdump.exe",
+      "granted_access": "0x1fffff",
+      "computer": "win-dc-262.attackrange.local",
+      "count": 1
+    },
+    {
+      "rule_id": "100115",
+      "level": 12,
+      "source_image": "C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\notprocdump.exe",
+      "granted_access": "0x1fffff",
+      "computer": "win-dc-262.attackrange.local",
+      "count": 1
+    },
+    {
+      "rule_id": "100114",
+      "level": 7,
+      "source_image": "C:\\Windows\\system32\\taskmgr.exe",
+      "granted_access": "0x1410",
+      "computer": "win-dc-262.attackrange.local",
+      "count": 1
+    },
+    {
+      "rule_id": "100112",
+      "level": 3,
+      "source_image": "C:\\Windows\\system32\\taskmgr.exe",
+      "granted_access": "0x1400",
+      "computer": "win-dc-262.attackrange.local",
+      "count": 1
+    }
+  ],
+  "eid8_outcomes": [
+    {
+      "rule_id": "100122",
+      "level": 12,
+      "source_image": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\644c305e-30f4-470b-b616-d924c3206d1d.exe",
+      "target_image": "C:\\Windows\\System32\\lsass.exe",
+      "count": 37
+    }
+  ]
+}

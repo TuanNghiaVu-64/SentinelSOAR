@@ -1,0 +1,77 @@
+{
+  "closed_loop_synthetic": {
+    "run_id": "RUN-20261229-BC8356FC",
+    "simulated_host": "sim-win-bc8356fc.lab.local",
+    "delivered_events": 2,
+    "indexed_alerts_count": 2,
+    "ingest_wait_seconds": 15.2,
+    "alert_rules": [
+      "100117:L12",
+      "100142:L10"
+    ],
+    "correlation_suggestions_count": 1,
+    "incident_id": "INC-20261229-DF7A0DEB",
+    "self_approval_http_status": 409,
+    "response_id": "RESP-20261229-BFD2A486",
+    "response_status": "completed",
+    "real_endpoint_modified": false,
+    "host_asset_status_before": "active",
+    "host_asset_status_after": "isolated",
+    "host_asset_events_count": 2,
+    "timeline_categories": {
+      "security_event": 2,
+      "analyst_action": 5,
+      "response_action": 4
+    }
+  },
+  "full_historical_evaluation": {
+    "run_id": "RUN-20261229-4FDD49CD",
+    "dataset_id": "t1003_001_windows_sysmon",
+    "run_status": "completed",
+    "planned_events": 7960,
+    "generated_events": 7960,
+    "delivered_events": 7960,
+    "skipped_duplicates": 0,
+    "failed_events": 0,
+    "delivery_elapsed_seconds": 94.12,
+    "delivery_rate_events_per_sec": 84.6,
+    "indexer_stabilization_seconds": 81.08,
+    "linked_wazuh_alerts": 223,
+    "total_alerts_in_temp_db": 248,
+    "existing_null_provenance_alerts": 17,
+    "rule_level_distribution": {
+      "100115 (L12)": 51,
+      "100122 (L12)": 37,
+      "100132 (L12)": 12,
+      "100117 (L12)": 1,
+      "100142 (L10)": 6,
+      "100133 (L10)": 2,
+      "100135 (L8)": 3,
+      "100119 (L8)": 1,
+      "100114 (L7)": 2,
+      "100113 (L3)": 103,
+      "100112 (L3)": 3,
+      "100118 (L3)": 1,
+      "100116 (L3)": 1
+    },
+    "event_id_distribution_of_alerts": {
+      "10": 163,
+      "8": 37,
+      "1": 17,
+      "11": 6
+    },
+    "query_timings_ms": {
+      "list_alerts_50": 12.41,
+      "filter_run_and_min_level_7": 10.11,
+      "correlation_engine_high_sev": 95.81
+    },
+    "correlation_suggestions_high_sev": 6,
+    "correlation_alerts_evaluated": 134
+  },
+  "integrity": {
+    "real_db_unchanged": true,
+    "real_db_sha256": "8EA3F916897A66680F673D52D140B3A9AC050103396CCBF3EE3F2DFCA471D8B8",
+    "dataset_unchanged": true,
+    "dataset_sha256": "a1905850598f1e943708c3329190e29c6cb046389c1575cb2afd6369b5f269f1"
+  }
+}

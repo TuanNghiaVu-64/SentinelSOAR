@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets, environment files & certificates
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.pfx
+*.p12
+
+# Local databases & WAL/SHM files
+data/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite-*
+
+# Agent config & DB backups
+backups/
+
+# Runtime staging, large datasets & replay artifacts (keep directory)
+staging/*
+!staging/.gitkeep
+attack_data/
+
+# Local ingest target & lock files (generated telemetry)
+ingest/*.jsonl
+ingest/*.jsonl.lock
+ingest/*.lock
+
+# Frontend dependencies & builds
+node_modules/
+frontend/node_modules/
+frontend/dist/
+coverage/
+*.tsbuildinfo
+
+# Logs
+*.log

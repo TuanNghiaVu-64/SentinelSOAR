@@ -1,0 +1,376 @@
+[
+  {
+    "alert_identity": "wazuh-alerts-4.x-2026.12.29::cD4EwaIBpkEhI5yTyrbo",
+    "index_name": "wazuh-alerts-4.x-2026.12.29",
+    "doc_id": "cD4EwaIBpkEhI5yTyrbo",
+    "rule_id": "100115",
+    "rule_description": "Sysmon Replay - Event 10: Suspicious LSASS access by C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\procdump64.exe (0x1fffff) - possible credential dumping",
+    "rule_level": 12,
+    "rule_groups": [
+      "sysmon_replay",
+      "windows_replay",
+      "sysmon_replay_lsass_suspicious",
+      "credential_access"
+    ],
+    "mitre_ids": [
+      "T1003.001"
+    ],
+    "mitre_tactics": [
+      "Credential Access"
+    ],
+    "mitre_techniques": [
+      "LSASS Memory"
+    ],
+    "agent_id": "001",
+    "agent_name": "GooningMachine",
+    "agent_ip": "127.0.0.1",
+    "event_timestamp": "2020-11-03T15:52:59.465511400Z",
+    "ingestion_timestamp": "2026-12-29T08:57:16.102+0000",
+    "indexed_timestamp": "2026-12-29T08:57:16.102Z",
+    "source_computer": "win-dc-807.attackrange.local",
+    "event_id": "10",
+    "event_record_id": "5435",
+    "channel": "Microsoft-Windows-Sysmon/Operational",
+    "provider_name": "Microsoft-Windows-Sysmon",
+    "source_image": "C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\procdump64.exe",
+    "target_image": "C:\\Windows\\system32\\lsass.exe",
+    "granted_access": "0x1fffff",
+    "decoder_name": "json",
+    "first_seen_at": "2026-12-29T09:42:20.754072+00:00",
+    "last_seen_at": "2026-12-29T09:42:20.939813+00:00",
+    "status": "new",
+    "raw_alert": {
+      "agent": {
+        "ip": "127.0.0.1",
+        "name": "GooningMachine",
+        "id": "001"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "data": {
+        "win": {
+          "eventdata": {
+            "sourceThreadId": "3500",
+            "grantedAccess": "0x1fffff",
+            "targetProcessGUID": "{D28789B6-7C62-5FA1-0B00-000000008801}",
+            "targetProcessId": "868",
+            "utcTime": "2020-11-03 15:52:59.450",
+            "ruleName": "-",
+            "sourceProcessId": "3940",
+            "sourceImage": "C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\procdump64.exe",
+            "targetImage": "C:\\Windows\\system32\\lsass.exe",
+            "sourceProcessGUID": "{D28789B6-7CDB-5FA1-1D01-000000008801}",
+            "callTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+a5a94|C:\\Windows\\SYSTEM32\\ntdll.dll+6cd1a|C:\\Windows\\System32\\KERNEL32.DLL+1cff8|C:\\Windows\\System32\\KERNEL32.DLL+25a87|C:\\Windows\\SYSTEM32\\dbgcore.DLL+15a38|C:\\Windows\\SYSTEM32\\dbgcore.DLL+e3f5|C:\\Windows\\SYSTEM32\\dbgcore.DLL+b027|C:\\Windows\\SYSTEM32\\dbgcore.DLL+5db1|C:\\Windows\\SYSTEM32\\dbgcore.DLL+67d3|C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\procdump64.exe+13110|C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\procdump64.exe+12b45|C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\procdump64.exe+12a65|C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\procdump64.exe+12722|C:\\Windows\\System32\\KERNEL32.DLL+84d4|C:\\Windows\\SYSTEM32\\ntdll.dll+51791"
+          },
+          "system": {
+            "eventID": "10",
+            "keywords": "0x8000000000000000",
+            "providerGuid": "{5770385F-C22A-43E0-BF4C-06F5698FFBD9}",
+            "level": "4",
+            "channel": "Microsoft-Windows-Sysmon/Operational",
+            "opcode": "0",
+            "version": "3",
+            "systemTime": "2020-11-03T15:52:59.465511400Z",
+            "eventRecordID": "5435",
+            "threadID": "3460",
+            "computer": "win-dc-807.attackrange.local",
+            "task": "10",
+            "processID": "2152",
+            "securityUserID": "S-1-5-18",
+            "providerName": "Microsoft-Windows-Sysmon"
+          }
+        },
+        "soar_replay": {
+          "fingerprint": "b60a138419d9ac088474132051d0ebd9fd72f7454e22b7f7819e9728ae4ba34a",
+          "start_line": "5262",
+          "replayed_at": "2026-12-29T08:53:49.613186+00:00",
+          "is_multiline": "false",
+          "source_file": "C:\\Projects\\wazuh-soar\\staging\\windows-sysmon.staging.log",
+          "end_line": "5262"
+        }
+      },
+      "rule": {
+        "firedtimes": 1,
+        "mail": true,
+        "level": 12,
+        "description": "Sysmon Replay - Event 10: Suspicious LSASS access by C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\procdump64.exe (0x1fffff) - possible credential dumping",
+        "groups": [
+          "sysmon_replay",
+          "windows_replay",
+          "sysmon_replay_lsass_suspicious",
+          "credential_access"
+        ],
+        "mitre": {
+          "technique": [
+            "LSASS Memory"
+          ],
+          "id": [
+            "T1003.001"
+          ],
+          "tactic": [
+            "Credential Access"
+          ]
+        },
+        "id": "100115"
+      },
+      "decoder": {
+        "name": "json"
+      },
+      "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Sysmon\",\"providerGuid\":\"{5770385F-C22A-43E0-BF4C-06F5698FFBD9}\",\"eventID\":\"10\",\"version\":\"3\",\"level\":\"4\",\"task\":\"10\",\"opcode\":\"0\",\"keywords\":\"0x8000000000000000\",\"systemTime\":\"2020-11-03T15:52:59.465511400Z\",\"eventRecordID\":\"5435\",\"processID\":\"2152\",\"threadID\":\"3460\",\"channel\":\"Microsoft-Windows-Sysmon/Operational\",\"computer\":\"win-dc-807.attackrange.local\",\"securityUserID\":\"S-1-5-18\"},\"eventdata\":{\"ruleName\":\"-\",\"utcTime\":\"2020-11-03 15:52:59.450\",\"sourceProcessGUID\":\"{D28789B6-7CDB-5FA1-1D01-000000008801}\",\"sourceProcessId\":\"3940\",\"sourceThreadId\":\"3500\",\"sourceImage\":\"C:\\\\AtomicRedTeam\\\\atomics\\\\T1003.001\\\\bin\\\\procdump64.exe\",\"targetProcessGUID\":\"{D28789B6-7C62-5FA1-0B00-000000008801}\",\"targetProcessId\":\"868\",\"targetImage\":\"C:\\\\Windows\\\\system32\\\\lsass.exe\",\"grantedAccess\":\"0x1fffff\",\"callTrace\":\"C:\\\\Windows\\\\SYSTEM32\\\\ntdll.dll+a5a94|C:\\\\Windows\\\\SYSTEM32\\\\ntdll.dll+6cd1a|C:\\\\Windows\\\\System32\\\\KERNEL32.DLL+1cff8|C:\\\\Windows\\\\System32\\\\KERNEL32.DLL+25a87|C:\\\\Windows\\\\SYSTEM32\\\\dbgcore.DLL+15a38|C:\\\\Windows\\\\SYSTEM32\\\\dbgcore.DLL+e3f5|C:\\\\Windows\\\\SYSTEM32\\\\dbgcore.DLL+b027|C:\\\\Windows\\\\SYSTEM32\\\\dbgcore.DLL+5db1|C:\\\\Windows\\\\SYSTEM32\\\\dbgcore.DLL+67d3|C:\\\\AtomicRedTeam\\\\atomics\\\\T1003.001\\\\bin\\\\procdump64.exe+13110|C:\\\\AtomicRedTeam\\\\atomics\\\\T1003.001\\\\bin\\\\procdump64.exe+12b45|C:\\\\AtomicRedTeam\\\\atomics\\\\T1003.001\\\\bin\\\\procdump64.exe+12a65|C:\\\\AtomicRedTeam\\\\atomics\\\\T1003.001\\\\bin\\\\procdump64.exe+12722|C:\\\\Windows\\\\System32\\\\KERNEL32.DLL+84d4|C:\\\\Windows\\\\SYSTEM32\\\\ntdll.dll+51791\"}},\"soar_replay\":{\"fingerprint\":\"b60a138419d9ac088474132051d0ebd9fd72f7454e22b7f7819e9728ae4ba34a\",\"source_file\":\"C:\\\\Projects\\\\wazuh-soar\\\\staging\\\\windows-sysmon.staging.log\",\"start_line\":5262,\"end_line\":5262,\"is_multiline\":false,\"replayed_at\":\"2026-12-29T08:53:49.613186+00:00\"}}",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2026-12-29T08:57:16.102Z",
+      "location": "C:\\Projects\\wazuh-soar\\ingest\\sysmon_replay.jsonl",
+      "id": "1798534636.2212872",
+      "timestamp": "2026-12-29T08:57:16.102+0000"
+    }
+  },
+  {
+    "alert_identity": "wazuh-alerts-4.x-2026.12.29::cT4EwaIBpkEhI5yTyrbo",
+    "index_name": "wazuh-alerts-4.x-2026.12.29",
+    "doc_id": "cT4EwaIBpkEhI5yTyrbo",
+    "rule_id": "100113",
+    "rule_description": "Sysmon Replay - Event 10: Routine OS LSASS access by C:\\Windows\\system32\\svchost.exe (0x1400)",
+    "rule_level": 3,
+    "rule_groups": [
+      "sysmon_replay",
+      "windows_replay",
+      "sysmon_replay_lsass_routine"
+    ],
+    "mitre_ids": [],
+    "mitre_tactics": [],
+    "mitre_techniques": [],
+    "agent_id": "001",
+    "agent_name": "GooningMachine",
+    "agent_ip": "127.0.0.1",
+    "event_timestamp": "2020-11-03T15:51:15.999345100Z",
+    "ingestion_timestamp": "2026-12-29T08:57:16.102+0000",
+    "indexed_timestamp": "2026-12-29T08:57:16.102Z",
+    "source_computer": "win-dc-807.attackrange.local",
+    "event_id": "10",
+    "event_record_id": "924",
+    "channel": "Microsoft-Windows-Sysmon/Operational",
+    "provider_name": "Microsoft-Windows-Sysmon",
+    "source_image": "C:\\Windows\\system32\\svchost.exe",
+    "target_image": "C:\\Windows\\system32\\lsass.exe",
+    "granted_access": "0x1400",
+    "decoder_name": "json",
+    "first_seen_at": "2026-12-29T09:42:20.754072+00:00",
+    "last_seen_at": "2026-12-29T09:42:20.939813+00:00",
+    "status": "new",
+    "raw_alert": {
+      "agent": {
+        "ip": "127.0.0.1",
+        "name": "GooningMachine",
+        "id": "001"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "data": {
+        "win": {
+          "eventdata": {
+            "sourceThreadId": "920",
+            "grantedAccess": "0x1400",
+            "targetProcessGUID": "{D28789B6-7C62-5FA1-0B00-000000008801}",
+            "targetProcessId": "868",
+            "utcTime": "2020-11-03 15:51:00.972",
+            "ruleName": "-",
+            "sourceProcessId": "608",
+            "sourceImage": "C:\\Windows\\system32\\svchost.exe",
+            "targetImage": "C:\\Windows\\system32\\lsass.exe",
+            "sourceProcessGUID": "{D28789B6-7C64-5FA1-0C00-000000008801}",
+            "callTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+a5a94|C:\\Windows\\System32\\KERNELBASE.dll+5eab4|c:\\windows\\system32\\lsm.dll+f86b|C:\\Windows\\System32\\RPCRT4.dll+78603|C:\\Windows\\System32\\RPCRT4.dll+d96bd|C:\\Windows\\System32\\RPCRT4.dll+610fc|C:\\Windows\\System32\\RPCRT4.dll+52734|C:\\Windows\\System32\\RPCRT4.dll+5164d|C:\\Windows\\System32\\RPCRT4.dll+51efb|C:\\Windows\\System32\\RPCRT4.dll+2552c|C:\\Windows\\System32\\RPCRT4.dll+259ac|C:\\Windows\\System32\\RPCRT4.dll+1122c|C:\\Windows\\System32\\RPCRT4.dll+12a8b|C:\\Windows\\System32\\RPCRT4.dll+1efba|C:\\Windows\\SYSTEM32\\ntdll.dll+1d34e|C:\\Windows\\SYSTEM32\\ntdll.dll+1ecb9|C:\\Windows\\System32\\KERNEL32.DLL+84d4|C:\\Windows\\SYSTEM32\\ntdll.dll+51791"
+          },
+          "system": {
+            "eventID": "10",
+            "keywords": "0x8000000000000000",
+            "providerGuid": "{5770385F-C22A-43E0-BF4C-06F5698FFBD9}",
+            "level": "4",
+            "channel": "Microsoft-Windows-Sysmon/Operational",
+            "opcode": "0",
+            "version": "3",
+            "systemTime": "2020-11-03T15:51:15.999345100Z",
+            "eventRecordID": "924",
+            "threadID": "3460",
+            "computer": "win-dc-807.attackrange.local",
+            "task": "10",
+            "processID": "2152",
+            "securityUserID": "S-1-5-18",
+            "providerName": "Microsoft-Windows-Sysmon"
+          }
+        },
+        "soar_replay": {
+          "fingerprint": "e1c4e117a4ab46927fd788c747c603ba32a05b8b7ad05c9e877aa484b11e336b",
+          "start_line": "699",
+          "replayed_at": "2026-12-29T08:53:49.613186+00:00",
+          "is_multiline": "false",
+          "source_file": "C:\\Projects\\wazuh-soar\\staging\\windows-sysmon.staging.log",
+          "end_line": "699"
+        }
+      },
+      "rule": {
+        "firedtimes": 1,
+        "mail": false,
+        "level": 3,
+        "description": "Sysmon Replay - Event 10: Routine OS LSASS access by C:\\Windows\\system32\\svchost.exe (0x1400)",
+        "groups": [
+          "sysmon_replay",
+          "windows_replay",
+          "sysmon_replay_lsass_routine"
+        ],
+        "id": "100113"
+      },
+      "decoder": {
+        "name": "json"
+      },
+      "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Sysmon\",\"providerGuid\":\"{5770385F-C22A-43E0-BF4C-06F5698FFBD9}\",\"eventID\":\"10\",\"version\":\"3\",\"level\":\"4\",\"task\":\"10\",\"opcode\":\"0\",\"keywords\":\"0x8000000000000000\",\"systemTime\":\"2020-11-03T15:51:15.999345100Z\",\"eventRecordID\":\"924\",\"processID\":\"2152\",\"threadID\":\"3460\",\"channel\":\"Microsoft-Windows-Sysmon/Operational\",\"computer\":\"win-dc-807.attackrange.local\",\"securityUserID\":\"S-1-5-18\"},\"eventdata\":{\"ruleName\":\"-\",\"utcTime\":\"2020-11-03 15:51:00.972\",\"sourceProcessGUID\":\"{D28789B6-7C64-5FA1-0C00-000000008801}\",\"sourceProcessId\":\"608\",\"sourceThreadId\":\"920\",\"sourceImage\":\"C:\\\\Windows\\\\system32\\\\svchost.exe\",\"targetProcessGUID\":\"{D28789B6-7C62-5FA1-0B00-000000008801}\",\"targetProcessId\":\"868\",\"targetImage\":\"C:\\\\Windows\\\\system32\\\\lsass.exe\",\"grantedAccess\":\"0x1400\",\"callTrace\":\"C:\\\\Windows\\\\SYSTEM32\\\\ntdll.dll+a5a94|C:\\\\Windows\\\\System32\\\\KERNELBASE.dll+5eab4|c:\\\\windows\\\\system32\\\\lsm.dll+f86b|C:\\\\Windows\\\\System32\\\\RPCRT4.dll+78603|C:\\\\Windows\\\\System32\\\\RPCRT4.dll+d96bd|C:\\\\Windows\\\\System32\\\\RPCRT4.dll+610fc|C:\\\\Windows\\\\System32\\\\RPCRT4.dll+52734|C:\\\\Windows\\\\System32\\\\RPCRT4.dll+5164d|C:\\\\Windows\\\\System32\\\\RPCRT4.dll+51efb|C:\\\\Windows\\\\System32\\\\RPCRT4.dll+2552c|C:\\\\Windows\\\\System32\\\\RPCRT4.dll+259ac|C:\\\\Windows\\\\System32\\\\RPCRT4.dll+1122c|C:\\\\Windows\\\\System32\\\\RPCRT4.dll+12a8b|C:\\\\Windows\\\\System32\\\\RPCRT4.dll+1efba|C:\\\\Windows\\\\SYSTEM32\\\\ntdll.dll+1d34e|C:\\\\Windows\\\\SYSTEM32\\\\ntdll.dll+1ecb9|C:\\\\Windows\\\\System32\\\\KERNEL32.DLL+84d4|C:\\\\Windows\\\\SYSTEM32\\\\ntdll.dll+51791\"}},\"soar_replay\":{\"fingerprint\":\"e1c4e117a4ab46927fd788c747c603ba32a05b8b7ad05c9e877aa484b11e336b\",\"source_file\":\"C:\\\\Projects\\\\wazuh-soar\\\\staging\\\\windows-sysmon.staging.log\",\"start_line\":699,\"end_line\":699,\"is_multiline\":false,\"replayed_at\":\"2026-12-29T08:53:49.613186+00:00\"}}",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2026-12-29T08:57:16.102Z",
+      "location": "C:\\Projects\\wazuh-soar\\ingest\\sysmon_replay.jsonl",
+      "id": "1798534636.2217142",
+      "timestamp": "2026-12-29T08:57:16.102+0000"
+    }
+  },
+  {
+    "alert_identity": "wazuh-alerts-4.x-2026.12.29::cj4EwaIBpkEhI5yTyrbo",
+    "index_name": "wazuh-alerts-4.x-2026.12.29",
+    "doc_id": "cj4EwaIBpkEhI5yTyrbo",
+    "rule_id": "100122",
+    "rule_description": "Sysmon Replay - Event 8: Remote thread created in LSASS by C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\644c305e-30f4-470b-b616-d924c3206d1d.exe (StartModule: -, StartFunction: -)",
+    "rule_level": 12,
+    "rule_groups": [
+      "sysmon_replay",
+      "windows_replay",
+      "sysmon_replay_eid8_lsass",
+      "process_injection"
+    ],
+    "mitre_ids": [
+      "T1003.001",
+      "T1055"
+    ],
+    "mitre_tactics": [
+      "Credential Access",
+      "Defense Evasion",
+      "Privilege Escalation"
+    ],
+    "mitre_techniques": [
+      "LSASS Memory",
+      "Process Injection"
+    ],
+    "agent_id": "001",
+    "agent_name": "GooningMachine",
+    "agent_ip": "127.0.0.1",
+    "event_timestamp": "2020-11-03T15:52:58.986208900Z",
+    "ingestion_timestamp": "2026-12-29T08:57:16.116+0000",
+    "indexed_timestamp": "2026-12-29T08:57:16.116Z",
+    "source_computer": "win-dc-807.attackrange.local",
+    "event_id": "8",
+    "event_record_id": "5249",
+    "channel": "Microsoft-Windows-Sysmon/Operational",
+    "provider_name": "Microsoft-Windows-Sysmon",
+    "source_image": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\644c305e-30f4-470b-b616-d924c3206d1d.exe",
+    "target_image": "C:\\Windows\\System32\\lsass.exe",
+    "granted_access": null,
+    "decoder_name": "json",
+    "first_seen_at": "2026-12-29T09:42:20.772254+00:00",
+    "last_seen_at": "2026-12-29T09:42:20.977742+00:00",
+    "status": "new",
+    "raw_alert": {
+      "agent": {
+        "ip": "127.0.0.1",
+        "name": "GooningMachine",
+        "id": "001"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "data": {
+        "win": {
+          "eventdata": {
+            "targetProcessGuid": "{D28789B6-7C62-5FA1-0B00-000000008801}",
+            "targetProcessId": "868",
+            "startModule": "-",
+            "startAddress": "0x00000161B50D082C",
+            "utcTime": "2020-11-03 15:52:58.981",
+            "ruleName": "-",
+            "startFunction": "-",
+            "sourceProcessId": "4252",
+            "sourceImage": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\644c305e-30f4-470b-b616-d924c3206d1d.exe",
+            "newThreadId": "4740",
+            "sourceProcessGuid": "{D28789B6-7CDA-5FA1-0D01-000000008801}",
+            "targetImage": "C:\\Windows\\System32\\lsass.exe"
+          },
+          "system": {
+            "eventID": "8",
+            "keywords": "0x8000000000000000",
+            "providerGuid": "{5770385F-C22A-43E0-BF4C-06F5698FFBD9}",
+            "level": "4",
+            "channel": "Microsoft-Windows-Sysmon/Operational",
+            "opcode": "0",
+            "version": "2",
+            "systemTime": "2020-11-03T15:52:58.986208900Z",
+            "eventRecordID": "5249",
+            "threadID": "3460",
+            "computer": "win-dc-807.attackrange.local",
+            "task": "8",
+            "processID": "2152",
+            "securityUserID": "S-1-5-18",
+            "providerName": "Microsoft-Windows-Sysmon"
+          }
+        },
+        "soar_replay": {
+          "fingerprint": "978400ad512cfe2bfdeabfd5ce3bfb1287ddcce5dd398d3708eaac7e087602c9",
+          "start_line": "5023",
+          "replayed_at": "2026-12-29T08:53:49.613186+00:00",
+          "is_multiline": "false",
+          "source_file": "C:\\Projects\\wazuh-soar\\staging\\windows-sysmon.staging.log",
+          "end_line": "5023"
+        }
+      },
+      "rule": {
+        "firedtimes": 1,
+        "mail": true,
+        "level": 12,
+        "description": "Sysmon Replay - Event 8: Remote thread created in LSASS by C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\644c305e-30f4-470b-b616-d924c3206d1d.exe (StartModule: -, StartFunction: -)",
+        "groups": [
+          "sysmon_replay",
+          "windows_replay",
+          "sysmon_replay_eid8_lsass",
+          "process_injection"
+        ],
+        "mitre": {
+          "technique": [
+            "LSASS Memory",
+            "Process Injection"
+          ],
+          "id": [
+            "T1003.001",
+            "T1055"
+          ],
+          "tactic": [
+            "Credential Access",
+            "Defense Evasion",
+            "Privilege Escalation"
+          ]
+        },
+        "id": "100122"
+      },
+      "decoder": {
+        "name": "json"
+      },
+      "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Sysmon\",\"providerGuid\":\"{5770385F-C22A-43E0-BF4C-06F5698FFBD9}\",\"eventID\":\"8\",\"version\":\"2\",\"level\":\"4\",\"task\":\"8\",\"opcode\":\"0\",\"keywords\":\"0x8000000000000000\",\"systemTime\":\"2020-11-03T15:52:58.986208900Z\",\"eventRecordID\":\"5249\",\"processID\":\"2152\",\"threadID\":\"3460\",\"channel\":\"Microsoft-Windows-Sysmon/Operational\",\"computer\":\"win-dc-807.attackrange.local\",\"securityUserID\":\"S-1-5-18\"},\"eventdata\":{\"ruleName\":\"-\",\"utcTime\":\"2020-11-03 15:52:58.981\",\"sourceProcessGuid\":\"{D28789B6-7CDA-5FA1-0D01-000000008801}\",\"sourceProcessId\":\"4252\",\"sourceImage\":\"C:\\\\Users\\\\ADMINI~1\\\\AppData\\\\Local\\\\Temp\\\\644c305e-30f4-470b-b616-d924c3206d1d.exe\",\"targetProcessGuid\":\"{D28789B6-7C62-5FA1-0B00-000000008801}\",\"targetProcessId\":\"868\",\"targetImage\":\"C:\\\\Windows\\\\System32\\\\lsass.exe\",\"newThreadId\":\"4740\",\"startAddress\":\"0x00000161B50D082C\",\"startModule\":\"-\",\"startFunction\":\"-\"}},\"soar_replay\":{\"fingerprint\":\"978400ad512cfe2bfdeabfd5ce3bfb1287ddcce5dd398d3708eaac7e087602c9\",\"source_file\":\"C:\\\\Projects\\\\wazuh-soar\\\\staging\\\\windows-sysmon.staging.log\",\"start_line\":5023,\"end_line\":5023,\"is_multiline\":false,\"replayed_at\":\"2026-12-29T08:53:49.613186+00:00\"}}",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2026-12-29T08:57:16.116Z",
+      "location": "C:\\Projects\\wazuh-soar\\ingest\\sysmon_replay.jsonl",
+      "id": "1798534636.2221297",
+      "timestamp": "2026-12-29T08:57:16.116+0000"
+    }
+  }
+]

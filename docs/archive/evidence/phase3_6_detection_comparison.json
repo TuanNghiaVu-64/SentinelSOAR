@@ -1,0 +1,442 @@
+{
+  "phase": "3.6",
+  "mode": "offline_airgapped_ephemeral_container",
+  "candidate_rules_file": "C:\\Projects\\wazuh-soar\\wazuh\\rules\\phase3_6_rules_candidate.xml",
+  "live_manager_modified": false,
+  "dataset_total_events": 7960,
+  "elapsed_seconds": 37.69,
+  "decoder_counts": {
+    "json": 7960
+  },
+  "all_regression_checks_passed": true,
+  "before_phase3_5": {
+    "alerts_generated": 200,
+    "suppressed_level_0": 7760,
+    "by_severity": {
+      "0": 7760,
+      "3": 106,
+      "7": 5,
+      "12": 89
+    },
+    "by_rule_id": {
+      "100100": {
+        "rule_id": "100100",
+        "level": 0,
+        "alert_generated": false,
+        "count": 1014
+      },
+      "100110": {
+        "rule_id": "100110",
+        "level": 0,
+        "alert_generated": false,
+        "count": 6746
+      },
+      "100112": {
+        "rule_id": "100112",
+        "level": 3,
+        "alert_generated": true,
+        "count": 3
+      },
+      "100113": {
+        "rule_id": "100113",
+        "level": 3,
+        "alert_generated": true,
+        "count": 103
+      },
+      "100114": {
+        "rule_id": "100114",
+        "level": 7,
+        "alert_generated": true,
+        "count": 5
+      },
+      "100115": {
+        "rule_id": "100115",
+        "level": 12,
+        "alert_generated": true,
+        "count": 52
+      },
+      "100122": {
+        "rule_id": "100122",
+        "level": 12,
+        "alert_generated": true,
+        "count": 37
+      }
+    }
+  },
+  "after_phase3_6_candidate": {
+    "alerts_generated": 223,
+    "suppressed_level_0": 7737,
+    "by_severity": {
+      "0": 7737,
+      "3": 108,
+      "7": 2,
+      "8": 4,
+      "10": 8,
+      "12": 101
+    },
+    "by_rule_id": {
+      "100100": {
+        "rule_id": "100100",
+        "level": 0,
+        "alert_generated": false,
+        "count": 211
+      },
+      "100110": {
+        "rule_id": "100110",
+        "level": 0,
+        "alert_generated": false,
+        "count": 6746
+      },
+      "100112": {
+        "rule_id": "100112",
+        "level": 3,
+        "alert_generated": true,
+        "count": 3
+      },
+      "100113": {
+        "rule_id": "100113",
+        "level": 3,
+        "alert_generated": true,
+        "count": 103
+      },
+      "100114": {
+        "rule_id": "100114",
+        "level": 7,
+        "alert_generated": true,
+        "count": 2
+      },
+      "100115": {
+        "rule_id": "100115",
+        "level": 12,
+        "alert_generated": true,
+        "count": 51
+      },
+      "100116": {
+        "rule_id": "100116",
+        "level": 3,
+        "alert_generated": true,
+        "count": 1
+      },
+      "100117": {
+        "rule_id": "100117",
+        "level": 12,
+        "alert_generated": true,
+        "count": 1
+      },
+      "100118": {
+        "rule_id": "100118",
+        "level": 3,
+        "alert_generated": true,
+        "count": 1
+      },
+      "100119": {
+        "rule_id": "100119",
+        "level": 8,
+        "alert_generated": true,
+        "count": 1
+      },
+      "100122": {
+        "rule_id": "100122",
+        "level": 12,
+        "alert_generated": true,
+        "count": 37
+      },
+      "100130": {
+        "rule_id": "100130",
+        "level": 0,
+        "alert_generated": false,
+        "count": 404
+      },
+      "100132": {
+        "rule_id": "100132",
+        "level": 12,
+        "alert_generated": true,
+        "count": 12
+      },
+      "100133": {
+        "rule_id": "100133",
+        "level": 10,
+        "alert_generated": true,
+        "count": 2
+      },
+      "100135": {
+        "rule_id": "100135",
+        "level": 8,
+        "alert_generated": true,
+        "count": 3
+      },
+      "100140": {
+        "rule_id": "100140",
+        "level": 0,
+        "alert_generated": false,
+        "count": 376
+      },
+      "100142": {
+        "rule_id": "100142",
+        "level": 10,
+        "alert_generated": true,
+        "count": 6
+      }
+    },
+    "eid_rule_matrix": {
+      "1": {
+        "100130:lvl0": 404,
+        "100132:lvl12": 12,
+        "100135:lvl8": 3,
+        "100133:lvl10": 2
+      },
+      "3": {
+        "100100:lvl0": 31
+      },
+      "4": {
+        "100100:lvl0": 2
+      },
+      "5": {
+        "100100:lvl0": 2
+      },
+      "6": {
+        "100100:lvl0": 8
+      },
+      "8": {
+        "100122:lvl12": 37
+      },
+      "10": {
+        "100110:lvl0": 6746,
+        "100113:lvl3": 103,
+        "100115:lvl12": 51,
+        "100112:lvl3": 3,
+        "100114:lvl7": 2,
+        "100116:lvl3": 1,
+        "100118:lvl3": 1,
+        "100119:lvl8": 1,
+        "100117:lvl12": 1
+      },
+      "11": {
+        "100140:lvl0": 376,
+        "100142:lvl10": 6
+      },
+      "12": {
+        "100100:lvl0": 8
+      },
+      "13": {
+        "100100:lvl0": 59
+      },
+      "16": {
+        "100100:lvl0": 1
+      },
+      "22": {
+        "100100:lvl0": 100
+      }
+    }
+  },
+  "eid1_alerts_fired": [
+    {
+      "rid": "5132",
+      "computer": "win-dc-807.attackrange.local",
+      "rule_id": "100135",
+      "level": 8,
+      "image": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\644c305e-30f4-470b-b616-d924c3206d1d.exe",
+      "original_file_name": "-",
+      "cmd_preview": "C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\wce.exe  -o C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\wce-output.txt "
+    },
+    {
+      "rid": "5118",
+      "computer": "win-dc-807.attackrange.local",
+      "rule_id": "100133",
+      "level": 10,
+      "image": "C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\wce.exe",
+      "original_file_name": "-",
+      "cmd_preview": "C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\wce.exe  -o C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\wce-output.txt "
+    },
+    {
+      "rid": "5104",
+      "computer": "win-dc-807.attackrange.local",
+      "rule_id": "100135",
+      "level": 8,
+      "image": "C:\\Windows\\System32\\cmd.exe",
+      "original_file_name": "Cmd.Exe",
+      "cmd_preview": "\"C:\\Windows\\system32\\cmd.exe\" /c \"C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\wce.exe -o %%temp%%\\wce-output.txt\" "
+    },
+    {
+      "rid": "5419",
+      "computer": "win-dc-807.attackrange.local",
+      "rule_id": "100132",
+      "level": 12,
+      "image": "C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\procdump64.exe",
+      "original_file_name": "procdump",
+      "cmd_preview": "C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\procdump.exe  -accepteula -ma lsass.exe C:\\Windows\\Temp\\lsass_dump.dmp "
+    },
+    {
+      "rid": "5392",
+      "computer": "win-dc-807.attackrange.local",
+      "rule_id": "100132",
+      "level": 12,
+      "image": "C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\procdump.exe",
+      "original_file_name": "procdump",
+      "cmd_preview": "C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\procdump.exe  -accepteula -ma lsass.exe C:\\Windows\\Temp\\lsass_dump.dmp "
+    },
+    {
+      "rid": "5350",
+      "computer": "win-dc-807.attackrange.local",
+      "rule_id": "100132",
+      "level": 12,
+      "image": "C:\\Windows\\System32\\cmd.exe",
+      "original_file_name": "Cmd.Exe",
+      "cmd_preview": "\"C:\\Windows\\system32\\cmd.exe\" /c \"C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\procdump.exe -accepteula -ma lsass.exe C:\\Windows\\Temp\\lsass_dump.dmp\" "
+    },
+    {
+      "rid": "5477",
+      "computer": "win-dc-807.attackrange.local",
+      "rule_id": "100132",
+      "level": 12,
+      "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "original_file_name": "PowerShell.EXE",
+      "cmd_preview": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" & {C:\\Windows\\System32\\rundll32.exe C:\\windows\\System32\\comsvcs.dll, MiniDump (Get-Process lsass).id"
+    },
+    {
+      "rid": "5608",
+      "computer": "win-dc-807.attackrange.local",
+      "rule_id": "100132",
+      "level": 12,
+      "image": "C:\\Windows\\System32\\cmd.exe",
+      "original_file_name": "Cmd.Exe",
+      "cmd_preview": "\"C:\\Windows\\system32\\cmd.exe\" /c \"pypykatz live lsa\" "
+    },
+    {
+      "rid": "5581",
+      "computer": "win-dc-807.attackrange.local",
+      "rule_id": "100132",
+      "level": 12,
+      "image": "C:\\Windows\\System32\\cmd.exe",
+      "original_file_name": "Cmd.Exe",
+      "cmd_preview": "\"C:\\Windows\\system32\\cmd.exe\" /c \"C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\mimikatz.exe \"sekurlsa::minidump %%tmp%%\\lsass.DMP\" \"sekurlsa::logonpasswords full\" exi"
+    },
+    {
+      "rid": "5561",
+      "computer": "win-dc-807.attackrange.local",
+      "rule_id": "100133",
+      "level": 10,
+      "image": "C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\Outflank-Dumpert.exe",
+      "original_file_name": "-",
+      "cmd_preview": "C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\Outflank-Dumpert.exe  "
+    },
+    {
+      "rid": "5547",
+      "computer": "win-dc-807.attackrange.local",
+      "rule_id": "100135",
+      "level": 8,
+      "image": "C:\\Windows\\System32\\cmd.exe",
+      "original_file_name": "Cmd.Exe",
+      "cmd_preview": "\"C:\\Windows\\system32\\cmd.exe\" /c \"C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\Outflank-Dumpert.exe\" "
+    },
+    {
+      "rid": "5535",
+      "computer": "win-dc-807.attackrange.local",
+      "rule_id": "100132",
+      "level": 12,
+      "image": "C:\\Windows\\System32\\rundll32.exe",
+      "original_file_name": "RUNDLL32.EXE",
+      "cmd_preview": "\"C:\\Windows\\System32\\rundll32.exe\" C:\\windows\\System32\\comsvcs.dll MiniDump 868 C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\lsass-comsvcs.dmp full"
+    },
+    {
+      "rid": "180184",
+      "computer": "win-dc-262.attackrange.local",
+      "rule_id": "100132",
+      "level": 12,
+      "image": "C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\procdump64.exe",
+      "original_file_name": "procdump",
+      "cmd_preview": "C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\procdump.exe  -accepteula -ma lsass.exe C:\\Windows\\Temp\\lsass_dump.dmp "
+    },
+    {
+      "rid": "180173",
+      "computer": "win-dc-262.attackrange.local",
+      "rule_id": "100132",
+      "level": 12,
+      "image": "C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\procdump.exe",
+      "original_file_name": "procdump",
+      "cmd_preview": "C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\procdump.exe  -accepteula -ma lsass.exe C:\\Windows\\Temp\\lsass_dump.dmp "
+    },
+    {
+      "rid": "180164",
+      "computer": "win-dc-262.attackrange.local",
+      "rule_id": "100132",
+      "level": 12,
+      "image": "C:\\Windows\\System32\\cmd.exe",
+      "original_file_name": "Cmd.Exe",
+      "cmd_preview": "\"C:\\Windows\\system32\\cmd.exe\" /c \"C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\procdump.exe -accepteula -ma lsass.exe C:\\Windows\\Temp\\lsass_dump.dmp\" "
+    },
+    {
+      "rid": "180234",
+      "computer": "win-dc-262.attackrange.local",
+      "rule_id": "100132",
+      "level": 12,
+      "image": "C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\notprocdump64.exe",
+      "original_file_name": "procdump",
+      "cmd_preview": "\"C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\notprocdump.exe\" -accepteula -ma lsass.exe C:\\Windows\\Temp\\lsass_dump.dmp"
+    },
+    {
+      "rid": "180223",
+      "computer": "win-dc-262.attackrange.local",
+      "rule_id": "100132",
+      "level": 12,
+      "image": "C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\notprocdump.exe",
+      "original_file_name": "procdump",
+      "cmd_preview": "\"C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\notprocdump.exe\" -accepteula -ma lsass.exe C:\\Windows\\Temp\\lsass_dump.dmp"
+    }
+  ],
+  "eid11_alerts_fired": [
+    {
+      "rid": "5434",
+      "computer": "win-dc-807.attackrange.local",
+      "rule_id": "100142",
+      "level": 10,
+      "image": "C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\procdump64.exe",
+      "target_filename": "C:\\Windows\\Temp\\lsass_dump.dmp"
+    },
+    {
+      "rid": "5578",
+      "computer": "win-dc-807.attackrange.local",
+      "rule_id": "100142",
+      "level": 10,
+      "image": "C:\\Windows\\System32\\rundll32.exe",
+      "target_filename": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\lsass-comsvcs.dmp"
+    },
+    {
+      "rid": "5575",
+      "computer": "win-dc-807.attackrange.local",
+      "rule_id": "100142",
+      "level": 10,
+      "image": "C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\Outflank-Dumpert.exe",
+      "target_filename": "C:\\Windows\\Temp\\dumpert.dmp"
+    },
+    {
+      "rid": "180194",
+      "computer": "win-dc-262.attackrange.local",
+      "rule_id": "100142",
+      "level": 10,
+      "image": "C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\procdump64.exe",
+      "target_filename": "C:\\Windows\\Temp\\lsass_dump.dmp"
+    },
+    {
+      "rid": "180244",
+      "computer": "win-dc-262.attackrange.local",
+      "rule_id": "100142",
+      "level": 10,
+      "image": "C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\notprocdump64.exe",
+      "target_filename": "C:\\Windows\\Temp\\lsass_dump.dmp"
+    },
+    {
+      "rid": "205112",
+      "computer": "win-dc-262.attackrange.local",
+      "rule_id": "100142",
+      "level": 10,
+      "image": "C:\\Windows\\system32\\taskmgr.exe",
+      "target_filename": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\2\\lsass (2).DMP"
+    }
+  ],
+  "regression_summary": {
+    "total_checks": 33,
+    "passed": 33,
+    "failed": 0
+  }
+}

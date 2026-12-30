@@ -1,0 +1,17 @@
+# Phase 1-3: Python standard library only (XML parser, replay, HTTPS/TLS client, SQLite).
+# Phase 4A: FastAPI backend and alert management API (pinned Python 3.14-compatible versions).
+
+# REST API framework, dependency injection, and OpenAPI schema generation
+fastapi==0.170.3
+
+# Strict request/response data validation (transitive dependency of fastapi, pinned explicitly)
+pydantic==2.14.4
+
+# ASGI server to serve FastAPI locally (bound to 127.0.0.1 by default)
+uvicorn==0.58.0
+
+# Test/dev dependencies:
+# Required by FastAPI/Starlette TestClient for automated API tests
+httpx==0.29.0
+# Used by Phase 3 invalid-CA TLS verification test (generates temporary untrusted CA cert)
+cryptography==51.0.1

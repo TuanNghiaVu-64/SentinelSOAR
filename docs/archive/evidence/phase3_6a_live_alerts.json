@@ -1,0 +1,1376 @@
+[
+  {
+    "_index": "wazuh-alerts-4.x-2026.12.29",
+    "_id": "yT4nw6IBpkEhI5yTibdM",
+    "_score": null,
+    "_source": {
+      "agent": {
+        "ip": "127.0.0.1",
+        "name": "GooningMachine",
+        "id": "001"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "data": {
+        "win": {
+          "eventdata": {
+            "sourceThreadId": "720",
+            "grantedAccess": "0x1fffff",
+            "targetProcessGUID": "{D28789B6-7C62-5FA1-0B00-000000008801}",
+            "targetProcessId": "868",
+            "utcTime": "2020-11-03 15:50:58.738",
+            "ruleName": "-",
+            "sourceProcessId": "716",
+            "sourceImage": "C:\\Windows\\system32\\wininit.exe",
+            "targetImage": "C:\\Windows\\system32\\lsass.exe",
+            "sourceProcessGUID": "{D28789B6-7C62-5FA1-0700-000000008801}",
+            "callTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+a6d64|C:\\Windows\\System32\\KERNELBASE.dll+2b860|C:\\Windows\\System32\\KERNELBASE.dll+6b246|C:\\Windows\\System32\\KERNEL32.DLL+1c213|C:\\Windows\\system32\\wininit.exe+94d2|C:\\Windows\\system32\\wininit.exe+8c5f|C:\\Windows\\system32\\wininit.exe+4b9b|C:\\Windows\\system32\\wininit.exe+546c|C:\\Windows\\system32\\wininit.exe+cb13|C:\\Windows\\System32\\KERNEL32.DLL+84d4|C:\\Windows\\SYSTEM32\\ntdll.dll+51791"
+          },
+          "system": {
+            "eventID": "10",
+            "keywords": "0x8000000000000000",
+            "providerGuid": "{5770385F-C22A-43E0-BF4C-06F5698FFBD9}",
+            "level": "4",
+            "channel": "Microsoft-Windows-Sysmon/Operational",
+            "opcode": "0",
+            "version": "3",
+            "systemTime": "2020-11-03T15:51:15.921907100Z",
+            "eventRecordID": "721",
+            "threadID": "3460",
+            "computer": "win-dc-807.attackrange.local",
+            "task": "10",
+            "processID": "2152",
+            "securityUserID": "S-1-5-18",
+            "providerName": "Microsoft-Windows-Sysmon"
+          }
+        },
+        "soar_replay": {
+          "fingerprint": "9fd469fd43bdc0a707199e4733f750e3171f2495737f2832cb7449a5625fb489",
+          "start_line": "902",
+          "replayed_at": "2026-12-29T18:54:15.691669+00:00",
+          "is_multiline": "false",
+          "test_batch": "phase3_6a",
+          "source_file": "C:\\Projects\\wazuh-soar\\staging\\windows-sysmon.staging.log",
+          "end_line": "902"
+        }
+      },
+      "rule": {
+        "firedtimes": 1,
+        "mail": false,
+        "level": 3,
+        "description": "Sysmon Replay - Event 10: Routine wininit.exe boot-time LSASS initialization (0x1fffff)",
+        "groups": [
+          "sysmon_replay",
+          "windows_replay",
+          "sysmon_replay_lsass_routine"
+        ],
+        "id": "100118"
+      },
+      "decoder": {
+        "name": "json"
+      },
+      "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Sysmon\",\"providerGuid\":\"{5770385F-C22A-43E0-BF4C-06F5698FFBD9}\",\"eventID\":\"10\",\"version\":\"3\",\"level\":\"4\",\"task\":\"10\",\"opcode\":\"0\",\"keywords\":\"0x8000000000000000\",\"systemTime\":\"2020-11-03T15:51:15.921907100Z\",\"eventRecordID\":\"721\",\"processID\":\"2152\",\"threadID\":\"3460\",\"channel\":\"Microsoft-Windows-Sysmon/Operational\",\"computer\":\"win-dc-807.attackrange.local\",\"securityUserID\":\"S-1-5-18\"},\"eventdata\":{\"ruleName\":\"-\",\"utcTime\":\"2020-11-03 15:50:58.738\",\"sourceProcessGUID\":\"{D28789B6-7C62-5FA1-0700-000000008801}\",\"sourceProcessId\":\"716\",\"sourceThreadId\":\"720\",\"sourceImage\":\"C:\\\\Windows\\\\system32\\\\wininit.exe\",\"targetProcessGUID\":\"{D28789B6-7C62-5FA1-0B00-000000008801}\",\"targetProcessId\":\"868\",\"targetImage\":\"C:\\\\Windows\\\\system32\\\\lsass.exe\",\"grantedAccess\":\"0x1fffff\",\"callTrace\":\"C:\\\\Windows\\\\SYSTEM32\\\\ntdll.dll+a6d64|C:\\\\Windows\\\\System32\\\\KERNELBASE.dll+2b860|C:\\\\Windows\\\\System32\\\\KERNELBASE.dll+6b246|C:\\\\Windows\\\\System32\\\\KERNEL32.DLL+1c213|C:\\\\Windows\\\\system32\\\\wininit.exe+94d2|C:\\\\Windows\\\\system32\\\\wininit.exe+8c5f|C:\\\\Windows\\\\system32\\\\wininit.exe+4b9b|C:\\\\Windows\\\\system32\\\\wininit.exe+546c|C:\\\\Windows\\\\system32\\\\wininit.exe+cb13|C:\\\\Windows\\\\System32\\\\KERNEL32.DLL+84d4|C:\\\\Windows\\\\SYSTEM32\\\\ntdll.dll+51791\"}},\"soar_replay\":{\"fingerprint\":\"9fd469fd43bdc0a707199e4733f750e3171f2495737f2832cb7449a5625fb489\",\"source_file\":\"C:\\\\Projects\\\\wazuh-soar\\\\staging\\\\windows-sysmon.staging.log\",\"start_line\":902,\"end_line\":902,\"is_multiline\":false,\"replayed_at\":\"2026-12-29T18:54:15.691669+00:00\",\"test_batch\":\"phase3_6a\"}}",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2026-12-29T18:54:31.936Z",
+      "location": "C:\\Projects\\wazuh-soar\\ingest\\sysmon_replay.jsonl",
+      "id": "1798570471.2754951",
+      "timestamp": "2026-12-29T18:54:31.936+0000"
+    },
+    "sort": [
+      1798570471936,
+      "yT4nw6IBpkEhI5yTibdM"
+    ]
+  },
+  {
+    "_index": "wazuh-alerts-4.x-2026.12.29",
+    "_id": "yj4nw6IBpkEhI5yTibdM",
+    "_score": null,
+    "_source": {
+      "agent": {
+        "ip": "127.0.0.1",
+        "name": "GooningMachine",
+        "id": "001"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "data": {
+        "win": {
+          "eventdata": {
+            "sourceThreadId": "804",
+            "grantedAccess": "0x1fffff",
+            "targetProcessGUID": "{D28789B6-7C62-5FA1-0B00-000000008801}",
+            "targetProcessId": "868",
+            "utcTime": "2020-11-03 15:50:58.738",
+            "ruleName": "-",
+            "sourceProcessId": "644",
+            "sourceImage": "C:\\Windows\\system32\\csrss.exe",
+            "targetImage": "C:\\Windows\\system32\\lsass.exe",
+            "sourceProcessGUID": "{D28789B6-7C62-5FA1-0500-000000008801}",
+            "callTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+a5a94|C:\\Windows\\system32\\basesrv.DLL+2f47|C:\\Windows\\SYSTEM32\\CSRSRV.dll+5645|C:\\Windows\\SYSTEM32\\ntdll.dll+5179f"
+          },
+          "system": {
+            "eventID": "10",
+            "keywords": "0x8000000000000000",
+            "providerGuid": "{5770385F-C22A-43E0-BF4C-06F5698FFBD9}",
+            "level": "4",
+            "channel": "Microsoft-Windows-Sysmon/Operational",
+            "opcode": "0",
+            "version": "3",
+            "systemTime": "2020-11-03T15:51:15.922045800Z",
+            "eventRecordID": "722",
+            "threadID": "3460",
+            "computer": "win-dc-807.attackrange.local",
+            "task": "10",
+            "processID": "2152",
+            "securityUserID": "S-1-5-18",
+            "providerName": "Microsoft-Windows-Sysmon"
+          }
+        },
+        "soar_replay": {
+          "fingerprint": "2904409253b3f75c7ff9b2d3e7aee8cc4c7d6c33438bbaf640b5dbfca1a5e067",
+          "start_line": "901",
+          "replayed_at": "2026-12-29T18:54:15.691669+00:00",
+          "is_multiline": "false",
+          "test_batch": "phase3_6a",
+          "source_file": "C:\\Projects\\wazuh-soar\\staging\\windows-sysmon.staging.log",
+          "end_line": "901"
+        }
+      },
+      "rule": {
+        "firedtimes": 1,
+        "mail": false,
+        "level": 3,
+        "description": "Sysmon Replay - Event 10: Routine CSRSS subsystem registration of LSASS (0x1fffff)",
+        "groups": [
+          "sysmon_replay",
+          "windows_replay",
+          "sysmon_replay_lsass_routine"
+        ],
+        "id": "100116"
+      },
+      "decoder": {
+        "name": "json"
+      },
+      "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Sysmon\",\"providerGuid\":\"{5770385F-C22A-43E0-BF4C-06F5698FFBD9}\",\"eventID\":\"10\",\"version\":\"3\",\"level\":\"4\",\"task\":\"10\",\"opcode\":\"0\",\"keywords\":\"0x8000000000000000\",\"systemTime\":\"2020-11-03T15:51:15.922045800Z\",\"eventRecordID\":\"722\",\"processID\":\"2152\",\"threadID\":\"3460\",\"channel\":\"Microsoft-Windows-Sysmon/Operational\",\"computer\":\"win-dc-807.attackrange.local\",\"securityUserID\":\"S-1-5-18\"},\"eventdata\":{\"ruleName\":\"-\",\"utcTime\":\"2020-11-03 15:50:58.738\",\"sourceProcessGUID\":\"{D28789B6-7C62-5FA1-0500-000000008801}\",\"sourceProcessId\":\"644\",\"sourceThreadId\":\"804\",\"sourceImage\":\"C:\\\\Windows\\\\system32\\\\csrss.exe\",\"targetProcessGUID\":\"{D28789B6-7C62-5FA1-0B00-000000008801}\",\"targetProcessId\":\"868\",\"targetImage\":\"C:\\\\Windows\\\\system32\\\\lsass.exe\",\"grantedAccess\":\"0x1fffff\",\"callTrace\":\"C:\\\\Windows\\\\SYSTEM32\\\\ntdll.dll+a5a94|C:\\\\Windows\\\\system32\\\\basesrv.DLL+2f47|C:\\\\Windows\\\\SYSTEM32\\\\CSRSRV.dll+5645|C:\\\\Windows\\\\SYSTEM32\\\\ntdll.dll+5179f\"}},\"soar_replay\":{\"fingerprint\":\"2904409253b3f75c7ff9b2d3e7aee8cc4c7d6c33438bbaf640b5dbfca1a5e067\",\"source_file\":\"C:\\\\Projects\\\\wazuh-soar\\\\staging\\\\windows-sysmon.staging.log\",\"start_line\":901,\"end_line\":901,\"is_multiline\":false,\"replayed_at\":\"2026-12-29T18:54:15.691669+00:00\",\"test_batch\":\"phase3_6a\"}}",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2026-12-29T18:54:31.936Z",
+      "location": "C:\\Projects\\wazuh-soar\\ingest\\sysmon_replay.jsonl",
+      "id": "1798570471.2758648",
+      "timestamp": "2026-12-29T18:54:31.936+0000"
+    },
+    "sort": [
+      1798570471936,
+      "yj4nw6IBpkEhI5yTibdM"
+    ]
+  },
+  {
+    "_index": "wazuh-alerts-4.x-2026.12.29",
+    "_id": "yz4nw6IBpkEhI5yTibdM",
+    "_score": null,
+    "_source": {
+      "agent": {
+        "ip": "127.0.0.1",
+        "name": "GooningMachine",
+        "id": "001"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "data": {
+        "win": {
+          "eventdata": {
+            "sourceThreadId": "6524",
+            "grantedAccess": "0x1fffff",
+            "targetProcessGUID": "{29E67E80-7CBD-6019-0B00-00000000A301}",
+            "targetProcessId": "856",
+            "utcTime": "2021-02-03 21:34:57.926",
+            "ruleName": "-",
+            "sourceProcessId": "4400",
+            "sourceImage": "C:\\Windows\\system32\\taskmgr.exe",
+            "targetImage": "C:\\Windows\\system32\\lsass.exe",
+            "sourceProcessGUID": "{29E67E80-16F9-601B-3D38-00000000A301}",
+            "callTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+a5a94|C:\\Windows\\SYSTEM32\\ntdll.dll+6cd1a|C:\\Windows\\System32\\KERNEL32.DLL+1cff8|C:\\Windows\\System32\\KERNEL32.DLL+25a87|C:\\Windows\\system32\\dbgcore.DLL+15a38|C:\\Windows\\system32\\dbgcore.DLL+e3f5|C:\\Windows\\system32\\dbgcore.DLL+b027|C:\\Windows\\system32\\dbgcore.DLL+5db1|C:\\Windows\\system32\\dbgcore.DLL+67d3|C:\\Windows\\system32\\taskmgr.exe+83bcb|C:\\Windows\\System32\\KERNEL32.DLL+84d4|C:\\Windows\\SYSTEM32\\ntdll.dll+51791"
+          },
+          "system": {
+            "eventID": "10",
+            "keywords": "0x8000000000000000",
+            "providerGuid": "{5770385F-C22A-43E0-BF4C-06F5698FFBD9}",
+            "level": "4",
+            "channel": "Microsoft-Windows-Sysmon/Operational",
+            "opcode": "0",
+            "version": "3",
+            "systemTime": "2021-02-03T21:34:57.927792400Z",
+            "eventRecordID": "205113",
+            "threadID": "3264",
+            "computer": "win-dc-262.attackrange.local",
+            "task": "10",
+            "processID": "2868",
+            "securityUserID": "S-1-5-18",
+            "providerName": "Microsoft-Windows-Sysmon"
+          }
+        },
+        "soar_replay": {
+          "fingerprint": "0c21100d989df6f6993553e7fcd1ba04396417ab6c1a844fe678dc0e9e5352b1",
+          "start_line": "7930",
+          "replayed_at": "2026-12-29T18:54:15.691669+00:00",
+          "is_multiline": "false",
+          "test_batch": "phase3_6a",
+          "source_file": "C:\\Projects\\wazuh-soar\\staging\\windows-sysmon.staging.log",
+          "end_line": "7930"
+        }
+      },
+      "rule": {
+        "firedtimes": 1,
+        "mail": true,
+        "level": 12,
+        "description": "Sysmon Replay - Event 10: LSASS access with memory-dump DLL in CallTrace by C:\\Windows\\system32\\taskmgr.exe (0x1fffff)",
+        "groups": [
+          "sysmon_replay",
+          "windows_replay",
+          "sysmon_replay_lsass_suspicious",
+          "credential_access"
+        ],
+        "mitre": {
+          "technique": [
+            "LSASS Memory"
+          ],
+          "id": [
+            "T1003.001"
+          ],
+          "tactic": [
+            "Credential Access"
+          ]
+        },
+        "id": "100117"
+      },
+      "decoder": {
+        "name": "json"
+      },
+      "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Sysmon\",\"providerGuid\":\"{5770385F-C22A-43E0-BF4C-06F5698FFBD9}\",\"eventID\":\"10\",\"version\":\"3\",\"level\":\"4\",\"task\":\"10\",\"opcode\":\"0\",\"keywords\":\"0x8000000000000000\",\"systemTime\":\"2021-02-03T21:34:57.927792400Z\",\"eventRecordID\":\"205113\",\"processID\":\"2868\",\"threadID\":\"3264\",\"channel\":\"Microsoft-Windows-Sysmon/Operational\",\"computer\":\"win-dc-262.attackrange.local\",\"securityUserID\":\"S-1-5-18\"},\"eventdata\":{\"ruleName\":\"-\",\"utcTime\":\"2021-02-03 21:34:57.926\",\"sourceProcessGUID\":\"{29E67E80-16F9-601B-3D38-00000000A301}\",\"sourceProcessId\":\"4400\",\"sourceThreadId\":\"6524\",\"sourceImage\":\"C:\\\\Windows\\\\system32\\\\taskmgr.exe\",\"targetProcessGUID\":\"{29E67E80-7CBD-6019-0B00-00000000A301}\",\"targetProcessId\":\"856\",\"targetImage\":\"C:\\\\Windows\\\\system32\\\\lsass.exe\",\"grantedAccess\":\"0x1fffff\",\"callTrace\":\"C:\\\\Windows\\\\SYSTEM32\\\\ntdll.dll+a5a94|C:\\\\Windows\\\\SYSTEM32\\\\ntdll.dll+6cd1a|C:\\\\Windows\\\\System32\\\\KERNEL32.DLL+1cff8|C:\\\\Windows\\\\System32\\\\KERNEL32.DLL+25a87|C:\\\\Windows\\\\system32\\\\dbgcore.DLL+15a38|C:\\\\Windows\\\\system32\\\\dbgcore.DLL+e3f5|C:\\\\Windows\\\\system32\\\\dbgcore.DLL+b027|C:\\\\Windows\\\\system32\\\\dbgcore.DLL+5db1|C:\\\\Windows\\\\system32\\\\dbgcore.DLL+67d3|C:\\\\Windows\\\\system32\\\\taskmgr.exe+83bcb|C:\\\\Windows\\\\System32\\\\KERNEL32.DLL+84d4|C:\\\\Windows\\\\SYSTEM32\\\\ntdll.dll+51791\"}},\"soar_replay\":{\"fingerprint\":\"0c21100d989df6f6993553e7fcd1ba04396417ab6c1a844fe678dc0e9e5352b1\",\"source_file\":\"C:\\\\Projects\\\\wazuh-soar\\\\staging\\\\windows-sysmon.staging.log\",\"start_line\":7930,\"end_line\":7930,\"is_multiline\":false,\"replayed_at\":\"2026-12-29T18:54:15.691669+00:00\",\"test_batch\":\"phase3_6a\"}}",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2026-12-29T18:54:31.944Z",
+      "location": "C:\\Projects\\wazuh-soar\\ingest\\sysmon_replay.jsonl",
+      "id": "1798570471.2761773",
+      "timestamp": "2026-12-29T18:54:31.944+0000"
+    },
+    "sort": [
+      1798570471944,
+      "yz4nw6IBpkEhI5yTibdM"
+    ]
+  },
+  {
+    "_index": "wazuh-alerts-4.x-2026.12.29",
+    "_id": "zD4nw6IBpkEhI5yTibdM",
+    "_score": null,
+    "_source": {
+      "agent": {
+        "ip": "127.0.0.1",
+        "name": "GooningMachine",
+        "id": "001"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "data": {
+        "win": {
+          "eventdata": {
+            "sourceThreadId": "2860",
+            "grantedAccess": "0x1410",
+            "targetProcessGUID": "{D28789B6-7C62-5FA1-0B00-000000008801}",
+            "targetProcessId": "868",
+            "utcTime": "2020-11-03 15:51:06.597",
+            "ruleName": "-",
+            "sourceProcessId": "2140",
+            "sourceImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "targetImage": "C:\\Windows\\system32\\lsass.exe",
+            "sourceProcessGUID": "{D28789B6-7C64-5FA1-1800-000000008801}",
+            "callTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+a5a94|C:\\Windows\\System32\\KERNELBASE.dll+221bd|C:\\Windows\\assembly\\NativeImages_v4.0.30319_64\\System\\7e90080f26800b0f94f23eecd5dbab97\\System.ni.dll+3364bd|C:\\Windows\\assembly\\NativeImages_v4.0.30319_64\\System\\7e90080f26800b0f94f23eecd5dbab97\\System.ni.dll+2b3a5c|C:\\Windows\\assembly\\NativeImages_v4.0.30319_64\\System\\7e90080f26800b0f94f23eecd5dbab97\\System.ni.dll+2b294b|C:\\Windows\\assembly\\NativeImages_v4.0.30319_64\\System\\7e90080f26800b0f94f23eecd5dbab97\\System.ni.dll+2b2884|C:\\Windows\\assembly\\NativeImages_v4.0.30319_64\\System\\7e90080f26800b0f94f23eecd5dbab97\\System.ni.dll+2b335c|UNKNOWN(00007FF8DDCB3F41)"
+          },
+          "system": {
+            "eventID": "10",
+            "keywords": "0x8000000000000000",
+            "providerGuid": "{5770385F-C22A-43E0-BF4C-06F5698FFBD9}",
+            "level": "4",
+            "channel": "Microsoft-Windows-Sysmon/Operational",
+            "opcode": "0",
+            "version": "3",
+            "systemTime": "2020-11-03T15:51:16.104725700Z",
+            "eventRecordID": "1122",
+            "threadID": "3460",
+            "computer": "win-dc-807.attackrange.local",
+            "task": "10",
+            "processID": "2152",
+            "securityUserID": "S-1-5-18",
+            "providerName": "Microsoft-Windows-Sysmon"
+          }
+        },
+        "soar_replay": {
+          "fingerprint": "f6639ab42aa7a2deb6833f465f6387c6e05a0bddaa9e6fb41098e9b16e1d9ad7",
+          "start_line": "1605",
+          "replayed_at": "2026-12-29T18:54:15.691669+00:00",
+          "is_multiline": "false",
+          "test_batch": "phase3_6a",
+          "source_file": "C:\\Projects\\wazuh-soar\\staging\\windows-sysmon.staging.log",
+          "end_line": "1605"
+        }
+      },
+      "rule": {
+        "firedtimes": 1,
+        "mail": false,
+        "level": 8,
+        "description": "Sysmon Replay - Event 10: PowerShell LSASS read access (0x1410) without dump DLLs - analyst review",
+        "groups": [
+          "sysmon_replay",
+          "windows_replay",
+          "sysmon_replay_lsass_review",
+          "credential_access"
+        ],
+        "mitre": {
+          "technique": [
+            "LSASS Memory"
+          ],
+          "id": [
+            "T1003.001"
+          ],
+          "tactic": [
+            "Credential Access"
+          ]
+        },
+        "id": "100119"
+      },
+      "decoder": {
+        "name": "json"
+      },
+      "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Sysmon\",\"providerGuid\":\"{5770385F-C22A-43E0-BF4C-06F5698FFBD9}\",\"eventID\":\"10\",\"version\":\"3\",\"level\":\"4\",\"task\":\"10\",\"opcode\":\"0\",\"keywords\":\"0x8000000000000000\",\"systemTime\":\"2020-11-03T15:51:16.104725700Z\",\"eventRecordID\":\"1122\",\"processID\":\"2152\",\"threadID\":\"3460\",\"channel\":\"Microsoft-Windows-Sysmon/Operational\",\"computer\":\"win-dc-807.attackrange.local\",\"securityUserID\":\"S-1-5-18\"},\"eventdata\":{\"ruleName\":\"-\",\"utcTime\":\"2020-11-03 15:51:06.597\",\"sourceProcessGUID\":\"{D28789B6-7C64-5FA1-1800-000000008801}\",\"sourceProcessId\":\"2140\",\"sourceThreadId\":\"2860\",\"sourceImage\":\"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\",\"targetProcessGUID\":\"{D28789B6-7C62-5FA1-0B00-000000008801}\",\"targetProcessId\":\"868\",\"targetImage\":\"C:\\\\Windows\\\\system32\\\\lsass.exe\",\"grantedAccess\":\"0x1410\",\"callTrace\":\"C:\\\\Windows\\\\SYSTEM32\\\\ntdll.dll+a5a94|C:\\\\Windows\\\\System32\\\\KERNELBASE.dll+221bd|C:\\\\Windows\\\\assembly\\\\NativeImages_v4.0.30319_64\\\\System\\\\7e90080f26800b0f94f23eecd5dbab97\\\\System.ni.dll+3364bd|C:\\\\Windows\\\\assembly\\\\NativeImages_v4.0.30319_64\\\\System\\\\7e90080f26800b0f94f23eecd5dbab97\\\\System.ni.dll+2b3a5c|C:\\\\Windows\\\\assembly\\\\NativeImages_v4.0.30319_64\\\\System\\\\7e90080f26800b0f94f23eecd5dbab97\\\\System.ni.dll+2b294b|C:\\\\Windows\\\\assembly\\\\NativeImages_v4.0.30319_64\\\\System\\\\7e90080f26800b0f94f23eecd5dbab97\\\\System.ni.dll+2b2884|C:\\\\Windows\\\\assembly\\\\NativeImages_v4.0.30319_64\\\\System\\\\7e90080f26800b0f94f23eecd5dbab97\\\\System.ni.dll+2b335c|UNKNOWN(00007FF8DDCB3F41)\"}},\"soar_replay\":{\"fingerprint\":\"f6639ab42aa7a2deb6833f465f6387c6e05a0bddaa9e6fb41098e9b16e1d9ad7\",\"source_file\":\"C:\\\\Projects\\\\wazuh-soar\\\\staging\\\\windows-sysmon.staging.log\",\"start_line\":1605,\"end_line\":1605,\"is_multiline\":false,\"replayed_at\":\"2026-12-29T18:54:15.691669+00:00\",\"test_batch\":\"phase3_6a\"}}",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2026-12-29T18:54:31.962Z",
+      "location": "C:\\Projects\\wazuh-soar\\ingest\\sysmon_replay.jsonl",
+      "id": "1798570471.2765610",
+      "timestamp": "2026-12-29T18:54:31.962+0000"
+    },
+    "sort": [
+      1798570471962,
+      "zD4nw6IBpkEhI5yTibdM"
+    ]
+  },
+  {
+    "_index": "wazuh-alerts-4.x-2026.12.29",
+    "_id": "zT4nw6IBpkEhI5yTibdM",
+    "_score": null,
+    "_source": {
+      "agent": {
+        "ip": "127.0.0.1",
+        "name": "GooningMachine",
+        "id": "001"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "data": {
+        "win": {
+          "eventdata": {
+            "originalFileName": "Cmd.Exe",
+            "image": "C:\\Windows\\System32\\cmd.exe",
+            "product": "Microsoft\u00ae Windows\u00ae Operating System",
+            "parentProcessGuid": "{D28789B6-7CD9-5FA1-FC00-000000008801}",
+            "description": "Windows Command Processor",
+            "logonGuid": "{D28789B6-7CD8-5FA1-59E7-0A0000000000}",
+            "parentCommandLine": "\"powershell.exe\" -noninteractive -encodedcommand WwBDAG8AbgBzAG8AbABlAF0AOgA6AEkAbgBwAHUAdABFAG4AYwBvAGQAaQBuAGcAIAA9ACAATgBlAHcALQBPAGIAagBlAGMAdAAgAFQAZQB4AHQALgBVAFQARgA4AEUAbgBjAG8AZABpAG4AZwAgACQAZgBhAGwAcwBlADsAIABJAG0AcABvAHIAdAAtAE0AbwBkAHUAbABlACAAIgBDADoAXABBAHQAbwBtAGkAYwBSAGUAZABUAGUAYQBtAFwAaQBuAHYAbwBrAGUALQBhAHQAbwBtAGkAYwByAGUAZAB0AGUAYQBtAFwASQBuAHYAbwBrAGUALQBBAHQAbwBtAGkAYwBSAGUAZABUAGUAYQBtAC4AcABzAGQAMQAiACAALQBGAG8AcgBjAGUACgBJAG4AdgBvAGsAZQAtAEEAdABvAG0AaQBjAFQAZQBzAHQAIAAiAFQAMQAwADAAMwAuADAAMAAxACIAIAAtAEMAbwBuAGYAaQByAG0AOgAkAGYAYQBsAHMAZQAgAC0AVABpAG0AZQBvAHUAdABTAGUAYwBvAG4AZABzACAAMwAwADAAIAAtAEUAeABlAGMAdQB0AGkAbwBuAEwAbwBnAFAAYQB0AGgAIABDADoAXABBAHQAbwBtAGkAYwBSAGUAZABUAGUAYQBtAFwAYQB0AGMAXwBlAHgAZQBjAHUAdABpAG8AbgAuAGMAcwB2AA==",
+            "processGuid": "{D28789B6-7CDF-5FA1-2801-000000008801}",
+            "logonId": "0xae759",
+            "parentProcessId": "2612",
+            "processId": "4812",
+            "currentDirectory": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\",
+            "utcTime": "2020-11-03 15:53:03.642",
+            "hashes": "MD5=F4F684066175B77E0C3A000549D2922C,SHA256=935C1861DF1F4018D698E8B65ABFA02D7E9037D8F68CA3C2065B6CA165D44AD2,IMPHASH=3062ED732D4B25D1C64F084DAC97D37A",
+            "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "ruleName": "-",
+            "company": "Microsoft Corporation",
+            "commandLine": "\"C:\\Windows\\system32\\cmd.exe\" /c \"C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\mimikatz.exe \"sekurlsa::minidump %%tmp%%\\lsass.DMP\" \"sekurlsa::logonpasswords full\" exit\" ",
+            "integrityLevel": "High",
+            "fileVersion": "10.0.14393.0 (rs1_release.160715-1616)",
+            "user": "ATTACKRANGE\\Administrator",
+            "terminalSessionId": "0"
+          },
+          "system": {
+            "eventID": "1",
+            "keywords": "0x8000000000000000",
+            "providerGuid": "{5770385F-C22A-43E0-BF4C-06F5698FFBD9}",
+            "level": "4",
+            "channel": "Microsoft-Windows-Sysmon/Operational",
+            "opcode": "0",
+            "version": "5",
+            "systemTime": "2020-11-03T15:53:03.644616000Z",
+            "eventRecordID": "5581",
+            "threadID": "3460",
+            "computer": "win-dc-807.attackrange.local",
+            "task": "1",
+            "processID": "2152",
+            "securityUserID": "S-1-5-18",
+            "providerName": "Microsoft-Windows-Sysmon"
+          }
+        },
+        "soar_replay": {
+          "fingerprint": "b77165336d94ee0618206ed761abfc7e6823189a3a21f34ad789b56ad6887ebb",
+          "start_line": "5600",
+          "replayed_at": "2026-12-29T18:54:15.691669+00:00",
+          "is_multiline": "false",
+          "test_batch": "phase3_6a",
+          "source_file": "C:\\Projects\\wazuh-soar\\staging\\windows-sysmon.staging.log",
+          "end_line": "5600"
+        }
+      },
+      "rule": {
+        "firedtimes": 1,
+        "mail": true,
+        "level": 12,
+        "description": "Sysmon Replay - Event 1: Credential dumping command line detected (C:\\Windows\\System32\\cmd.exe)",
+        "groups": [
+          "sysmon_replay",
+          "windows_replay",
+          "sysmon_replay_eid1_creddump",
+          "credential_access"
+        ],
+        "mitre": {
+          "technique": [
+            "LSASS Memory"
+          ],
+          "id": [
+            "T1003.001"
+          ],
+          "tactic": [
+            "Credential Access"
+          ]
+        },
+        "id": "100132"
+      },
+      "decoder": {
+        "name": "json"
+      },
+      "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Sysmon\",\"providerGuid\":\"{5770385F-C22A-43E0-BF4C-06F5698FFBD9}\",\"eventID\":\"1\",\"version\":\"5\",\"level\":\"4\",\"task\":\"1\",\"opcode\":\"0\",\"keywords\":\"0x8000000000000000\",\"systemTime\":\"2020-11-03T15:53:03.644616000Z\",\"eventRecordID\":\"5581\",\"processID\":\"2152\",\"threadID\":\"3460\",\"channel\":\"Microsoft-Windows-Sysmon/Operational\",\"computer\":\"win-dc-807.attackrange.local\",\"securityUserID\":\"S-1-5-18\"},\"eventdata\":{\"ruleName\":\"-\",\"utcTime\":\"2020-11-03 15:53:03.642\",\"processGuid\":\"{D28789B6-7CDF-5FA1-2801-000000008801}\",\"processId\":\"4812\",\"image\":\"C:\\\\Windows\\\\System32\\\\cmd.exe\",\"fileVersion\":\"10.0.14393.0 (rs1_release.160715-1616)\",\"description\":\"Windows Command Processor\",\"product\":\"Microsoft\u00ae Windows\u00ae Operating System\",\"company\":\"Microsoft Corporation\",\"originalFileName\":\"Cmd.Exe\",\"commandLine\":\"\\\"C:\\\\Windows\\\\system32\\\\cmd.exe\\\" /c \\\"C:\\\\AtomicRedTeam\\\\atomics\\\\T1003.001\\\\bin\\\\mimikatz.exe \\\"sekurlsa::minidump %%tmp%%\\\\lsass.DMP\\\" \\\"sekurlsa::logonpasswords full\\\" exit\\\" \",\"currentDirectory\":\"C:\\\\Users\\\\ADMINI~1\\\\AppData\\\\Local\\\\Temp\\\\\",\"user\":\"ATTACKRANGE\\\\Administrator\",\"logonGuid\":\"{D28789B6-7CD8-5FA1-59E7-0A0000000000}\",\"logonId\":\"0xae759\",\"terminalSessionId\":\"0\",\"integrityLevel\":\"High\",\"hashes\":\"MD5=F4F684066175B77E0C3A000549D2922C,SHA256=935C1861DF1F4018D698E8B65ABFA02D7E9037D8F68CA3C2065B6CA165D44AD2,IMPHASH=3062ED732D4B25D1C64F084DAC97D37A\",\"parentProcessGuid\":\"{D28789B6-7CD9-5FA1-FC00-000000008801}\",\"parentProcessId\":\"2612\",\"parentImage\":\"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\",\"parentCommandLine\":\"\\\"powershell.exe\\\" -noninteractive -encodedcommand WwBDAG8AbgBzAG8AbABlAF0AOgA6AEkAbgBwAHUAdABFAG4AYwBvAGQAaQBuAGcAIAA9ACAATgBlAHcALQBPAGIAagBlAGMAdAAgAFQAZQB4AHQALgBVAFQARgA4AEUAbgBjAG8AZABpAG4AZwAgACQAZgBhAGwAcwBlADsAIABJAG0AcABvAHIAdAAtAE0AbwBkAHUAbABlACAAIgBDADoAXABBAHQAbwBtAGkAYwBSAGUAZABUAGUAYQBtAFwAaQBuAHYAbwBrAGUALQBhAHQAbwBtAGkAYwByAGUAZAB0AGUAYQBtAFwASQBuAHYAbwBrAGUALQBBAHQAbwBtAGkAYwBSAGUAZABUAGUAYQBtAC4AcABzAGQAMQAiACAALQBGAG8AcgBjAGUACgBJAG4AdgBvAGsAZQAtAEEAdABvAG0AaQBjAFQAZQBzAHQAIAAiAFQAMQAwADAAMwAuADAAMAAxACIAIAAtAEMAbwBuAGYAaQByAG0AOgAkAGYAYQBsAHMAZQAgAC0AVABpAG0AZQBvAHUAdABTAGUAYwBvAG4AZABzACAAMwAwADAAIAAtAEUAeABlAGMAdQB0AGkAbwBuAEwAbwBnAFAAYQB0AGgAIABDADoAXABBAHQAbwBtAGkAYwBSAGUAZABUAGUAYQBtAFwAYQB0AGMAXwBlAHgAZQBjAHUAdABpAG8AbgAuAGMAcwB2AA==\"}},\"soar_replay\":{\"fingerprint\":\"b77165336d94ee0618206ed761abfc7e6823189a3a21f34ad789b56ad6887ebb\",\"source_file\":\"C:\\\\Projects\\\\wazuh-soar\\\\staging\\\\windows-sysmon.staging.log\",\"start_line\":5600,\"end_line\":5600,\"is_multiline\":false,\"replayed_at\":\"2026-12-29T18:54:15.691669+00:00\",\"test_batch\":\"phase3_6a\"}}",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2026-12-29T18:54:31.977Z",
+      "location": "C:\\Projects\\wazuh-soar\\ingest\\sysmon_replay.jsonl",
+      "id": "1798570471.2769852",
+      "timestamp": "2026-12-29T18:54:31.977+0000"
+    },
+    "sort": [
+      1798570471977,
+      "zT4nw6IBpkEhI5yTibdM"
+    ]
+  },
+  {
+    "_index": "wazuh-alerts-4.x-2026.12.29",
+    "_id": "zj4nw6IBpkEhI5yTibdM",
+    "_score": null,
+    "_source": {
+      "agent": {
+        "ip": "127.0.0.1",
+        "name": "GooningMachine",
+        "id": "001"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "data": {
+        "win": {
+          "eventdata": {
+            "originalFileName": "Cmd.Exe",
+            "image": "C:\\Windows\\System32\\cmd.exe",
+            "product": "Microsoft\u00ae Windows\u00ae Operating System",
+            "parentProcessGuid": "{D28789B6-7CD9-5FA1-FC00-000000008801}",
+            "description": "Windows Command Processor",
+            "logonGuid": "{D28789B6-7CD8-5FA1-59E7-0A0000000000}",
+            "parentCommandLine": "\"powershell.exe\" -noninteractive -encodedcommand WwBDAG8AbgBzAG8AbABlAF0AOgA6AEkAbgBwAHUAdABFAG4AYwBvAGQAaQBuAGcAIAA9ACAATgBlAHcALQBPAGIAagBlAGMAdAAgAFQAZQB4AHQALgBVAFQARgA4AEUAbgBjAG8AZABpAG4AZwAgACQAZgBhAGwAcwBlADsAIABJAG0AcABvAHIAdAAtAE0AbwBkAHUAbABlACAAIgBDADoAXABBAHQAbwBtAGkAYwBSAGUAZABUAGUAYQBtAFwAaQBuAHYAbwBrAGUALQBhAHQAbwBtAGkAYwByAGUAZAB0AGUAYQBtAFwASQBuAHYAbwBrAGUALQBBAHQAbwBtAGkAYwBSAGUAZABUAGUAYQBtAC4AcABzAGQAMQAiACAALQBGAG8AcgBjAGUACgBJAG4AdgBvAGsAZQAtAEEAdABvAG0AaQBjAFQAZQBzAHQAIAAiAFQAMQAwADAAMwAuADAAMAAxACIAIAAtAEMAbwBuAGYAaQByAG0AOgAkAGYAYQBsAHMAZQAgAC0AVABpAG0AZQBvAHUAdABTAGUAYwBvAG4AZABzACAAMwAwADAAIAAtAEUAeABlAGMAdQB0AGkAbwBuAEwAbwBnAFAAYQB0AGgAIABDADoAXABBAHQAbwBtAGkAYwBSAGUAZABUAGUAYQBtAFwAYQB0AGMAXwBlAHgAZQBjAHUAdABpAG8AbgAuAGMAcwB2AA==",
+            "processGuid": "{D28789B6-7CDF-5FA1-2A01-000000008801}",
+            "logonId": "0xae759",
+            "parentProcessId": "2612",
+            "processId": "2272",
+            "currentDirectory": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\",
+            "utcTime": "2020-11-03 15:53:03.658",
+            "hashes": "MD5=F4F684066175B77E0C3A000549D2922C,SHA256=935C1861DF1F4018D698E8B65ABFA02D7E9037D8F68CA3C2065B6CA165D44AD2,IMPHASH=3062ED732D4B25D1C64F084DAC97D37A",
+            "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "ruleName": "-",
+            "company": "Microsoft Corporation",
+            "commandLine": "\"C:\\Windows\\system32\\cmd.exe\" /c \"pypykatz live lsa\" ",
+            "integrityLevel": "High",
+            "fileVersion": "10.0.14393.0 (rs1_release.160715-1616)",
+            "user": "ATTACKRANGE\\Administrator",
+            "terminalSessionId": "0"
+          },
+          "system": {
+            "eventID": "1",
+            "keywords": "0x8000000000000000",
+            "providerGuid": "{5770385F-C22A-43E0-BF4C-06F5698FFBD9}",
+            "level": "4",
+            "channel": "Microsoft-Windows-Sysmon/Operational",
+            "opcode": "0",
+            "version": "5",
+            "systemTime": "2020-11-03T15:53:03.660211500Z",
+            "eventRecordID": "5608",
+            "threadID": "3460",
+            "computer": "win-dc-807.attackrange.local",
+            "task": "1",
+            "processID": "2152",
+            "securityUserID": "S-1-5-18",
+            "providerName": "Microsoft-Windows-Sysmon"
+          }
+        },
+        "soar_replay": {
+          "fingerprint": "cc7f148e347fe13b0e822df29330c40071d85a6c17c7792152a3c57ebedf7aa6",
+          "start_line": "5573",
+          "replayed_at": "2026-12-29T18:54:15.691669+00:00",
+          "is_multiline": "false",
+          "test_batch": "phase3_6a",
+          "source_file": "C:\\Projects\\wazuh-soar\\staging\\windows-sysmon.staging.log",
+          "end_line": "5573"
+        }
+      },
+      "rule": {
+        "firedtimes": 2,
+        "mail": true,
+        "level": 12,
+        "description": "Sysmon Replay - Event 1: Credential dumping command line detected (C:\\Windows\\System32\\cmd.exe)",
+        "groups": [
+          "sysmon_replay",
+          "windows_replay",
+          "sysmon_replay_eid1_creddump",
+          "credential_access"
+        ],
+        "mitre": {
+          "technique": [
+            "LSASS Memory"
+          ],
+          "id": [
+            "T1003.001"
+          ],
+          "tactic": [
+            "Credential Access"
+          ]
+        },
+        "id": "100132"
+      },
+      "decoder": {
+        "name": "json"
+      },
+      "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Sysmon\",\"providerGuid\":\"{5770385F-C22A-43E0-BF4C-06F5698FFBD9}\",\"eventID\":\"1\",\"version\":\"5\",\"level\":\"4\",\"task\":\"1\",\"opcode\":\"0\",\"keywords\":\"0x8000000000000000\",\"systemTime\":\"2020-11-03T15:53:03.660211500Z\",\"eventRecordID\":\"5608\",\"processID\":\"2152\",\"threadID\":\"3460\",\"channel\":\"Microsoft-Windows-Sysmon/Operational\",\"computer\":\"win-dc-807.attackrange.local\",\"securityUserID\":\"S-1-5-18\"},\"eventdata\":{\"ruleName\":\"-\",\"utcTime\":\"2020-11-03 15:53:03.658\",\"processGuid\":\"{D28789B6-7CDF-5FA1-2A01-000000008801}\",\"processId\":\"2272\",\"image\":\"C:\\\\Windows\\\\System32\\\\cmd.exe\",\"fileVersion\":\"10.0.14393.0 (rs1_release.160715-1616)\",\"description\":\"Windows Command Processor\",\"product\":\"Microsoft\u00ae Windows\u00ae Operating System\",\"company\":\"Microsoft Corporation\",\"originalFileName\":\"Cmd.Exe\",\"commandLine\":\"\\\"C:\\\\Windows\\\\system32\\\\cmd.exe\\\" /c \\\"pypykatz live lsa\\\" \",\"currentDirectory\":\"C:\\\\Users\\\\ADMINI~1\\\\AppData\\\\Local\\\\Temp\\\\\",\"user\":\"ATTACKRANGE\\\\Administrator\",\"logonGuid\":\"{D28789B6-7CD8-5FA1-59E7-0A0000000000}\",\"logonId\":\"0xae759\",\"terminalSessionId\":\"0\",\"integrityLevel\":\"High\",\"hashes\":\"MD5=F4F684066175B77E0C3A000549D2922C,SHA256=935C1861DF1F4018D698E8B65ABFA02D7E9037D8F68CA3C2065B6CA165D44AD2,IMPHASH=3062ED732D4B25D1C64F084DAC97D37A\",\"parentProcessGuid\":\"{D28789B6-7CD9-5FA1-FC00-000000008801}\",\"parentProcessId\":\"2612\",\"parentImage\":\"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\",\"parentCommandLine\":\"\\\"powershell.exe\\\" -noninteractive -encodedcommand WwBDAG8AbgBzAG8AbABlAF0AOgA6AEkAbgBwAHUAdABFAG4AYwBvAGQAaQBuAGcAIAA9ACAATgBlAHcALQBPAGIAagBlAGMAdAAgAFQAZQB4AHQALgBVAFQARgA4AEUAbgBjAG8AZABpAG4AZwAgACQAZgBhAGwAcwBlADsAIABJAG0AcABvAHIAdAAtAE0AbwBkAHUAbABlACAAIgBDADoAXABBAHQAbwBtAGkAYwBSAGUAZABUAGUAYQBtAFwAaQBuAHYAbwBrAGUALQBhAHQAbwBtAGkAYwByAGUAZAB0AGUAYQBtAFwASQBuAHYAbwBrAGUALQBBAHQAbwBtAGkAYwBSAGUAZABUAGUAYQBtAC4AcABzAGQAMQAiACAALQBGAG8AcgBjAGUACgBJAG4AdgBvAGsAZQAtAEEAdABvAG0AaQBjAFQAZQBzAHQAIAAiAFQAMQAwADAAMwAuADAAMAAxACIAIAAtAEMAbwBuAGYAaQByAG0AOgAkAGYAYQBsAHMAZQAgAC0AVABpAG0AZQBvAHUAdABTAGUAYwBvAG4AZABzACAAMwAwADAAIAAtAEUAeABlAGMAdQB0AGkAbwBuAEwAbwBnAFAAYQB0AGgAIABDADoAXABBAHQAbwBtAGkAYwBSAGUAZABUAGUAYQBtAFwAYQB0AGMAXwBlAHgAZQBjAHUAdABpAG8AbgAuAGMAcwB2AA==\"}},\"soar_replay\":{\"fingerprint\":\"cc7f148e347fe13b0e822df29330c40071d85a6c17c7792152a3c57ebedf7aa6\",\"source_file\":\"C:\\\\Projects\\\\wazuh-soar\\\\staging\\\\windows-sysmon.staging.log\",\"start_line\":5573,\"end_line\":5573,\"is_multiline\":false,\"replayed_at\":\"2026-12-29T18:54:15.691669+00:00\",\"test_batch\":\"phase3_6a\"}}",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2026-12-29T18:54:31.994Z",
+      "location": "C:\\Projects\\wazuh-soar\\ingest\\sysmon_replay.jsonl",
+      "id": "1798570471.2775874",
+      "timestamp": "2026-12-29T18:54:31.994+0000"
+    },
+    "sort": [
+      1798570471994,
+      "zj4nw6IBpkEhI5yTibdM"
+    ]
+  },
+  {
+    "_index": "wazuh-alerts-4.x-2026.12.29",
+    "_id": "zz4nw6IBpkEhI5yTibdM",
+    "_score": null,
+    "_source": {
+      "agent": {
+        "ip": "127.0.0.1",
+        "name": "GooningMachine",
+        "id": "001"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "data": {
+        "win": {
+          "eventdata": {
+            "originalFileName": "RUNDLL32.EXE",
+            "image": "C:\\Windows\\System32\\rundll32.exe",
+            "product": "Microsoft\u00ae Windows\u00ae Operating System",
+            "parentProcessGuid": "{D28789B6-7CDE-5FA1-2101-000000008801}",
+            "description": "Windows host process (Rundll32)",
+            "logonGuid": "{D28789B6-7CD8-5FA1-59E7-0A0000000000}",
+            "parentCommandLine": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" & {C:\\Windows\\System32\\rundll32.exe C:\\windows\\System32\\comsvcs.dll, MiniDump (Get-Process lsass).id $env:TEMP\\lsass-comsvcs.dmp full} ",
+            "processGuid": "{D28789B6-7CDF-5FA1-2501-000000008801}",
+            "logonId": "0xae759",
+            "parentProcessId": "3184",
+            "processId": "3352",
+            "currentDirectory": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\",
+            "utcTime": "2020-11-03 15:53:03.090",
+            "hashes": "MD5=C7645D43451C6D94D87F4D07BDE59C89,SHA256=495BBA47FC43EE23054FCD419F2F00457162D1C04296900C6AEA551102A810F3,IMPHASH=7D1CE1BAFE48B63D9D19E8E0E5DF3E6C",
+            "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "ruleName": "-",
+            "company": "Microsoft Corporation",
+            "commandLine": "\"C:\\Windows\\System32\\rundll32.exe\" C:\\windows\\System32\\comsvcs.dll MiniDump 868 C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\lsass-comsvcs.dmp full",
+            "integrityLevel": "High",
+            "fileVersion": "10.0.14393.0 (rs1_release.160715-1616)",
+            "user": "ATTACKRANGE\\Administrator",
+            "terminalSessionId": "0"
+          },
+          "system": {
+            "eventID": "1",
+            "keywords": "0x8000000000000000",
+            "providerGuid": "{5770385F-C22A-43E0-BF4C-06F5698FFBD9}",
+            "level": "4",
+            "channel": "Microsoft-Windows-Sysmon/Operational",
+            "opcode": "0",
+            "version": "5",
+            "systemTime": "2020-11-03T15:53:03.094381300Z",
+            "eventRecordID": "5535",
+            "threadID": "3460",
+            "computer": "win-dc-807.attackrange.local",
+            "task": "1",
+            "processID": "2152",
+            "securityUserID": "S-1-5-18",
+            "providerName": "Microsoft-Windows-Sysmon"
+          }
+        },
+        "soar_replay": {
+          "fingerprint": "c0dcdfc81ce06e0285c4c0414ce5e13113c96fa93ed030da696dfdc8a157fde4",
+          "start_line": "5646",
+          "replayed_at": "2026-12-29T18:54:15.691669+00:00",
+          "is_multiline": "false",
+          "test_batch": "phase3_6a",
+          "source_file": "C:\\Projects\\wazuh-soar\\staging\\windows-sysmon.staging.log",
+          "end_line": "5646"
+        }
+      },
+      "rule": {
+        "firedtimes": 3,
+        "mail": true,
+        "level": 12,
+        "description": "Sysmon Replay - Event 1: Credential dumping command line detected (C:\\Windows\\System32\\rundll32.exe)",
+        "groups": [
+          "sysmon_replay",
+          "windows_replay",
+          "sysmon_replay_eid1_creddump",
+          "credential_access"
+        ],
+        "mitre": {
+          "technique": [
+            "LSASS Memory"
+          ],
+          "id": [
+            "T1003.001"
+          ],
+          "tactic": [
+            "Credential Access"
+          ]
+        },
+        "id": "100132"
+      },
+      "decoder": {
+        "name": "json"
+      },
+      "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Sysmon\",\"providerGuid\":\"{5770385F-C22A-43E0-BF4C-06F5698FFBD9}\",\"eventID\":\"1\",\"version\":\"5\",\"level\":\"4\",\"task\":\"1\",\"opcode\":\"0\",\"keywords\":\"0x8000000000000000\",\"systemTime\":\"2020-11-03T15:53:03.094381300Z\",\"eventRecordID\":\"5535\",\"processID\":\"2152\",\"threadID\":\"3460\",\"channel\":\"Microsoft-Windows-Sysmon/Operational\",\"computer\":\"win-dc-807.attackrange.local\",\"securityUserID\":\"S-1-5-18\"},\"eventdata\":{\"ruleName\":\"-\",\"utcTime\":\"2020-11-03 15:53:03.090\",\"processGuid\":\"{D28789B6-7CDF-5FA1-2501-000000008801}\",\"processId\":\"3352\",\"image\":\"C:\\\\Windows\\\\System32\\\\rundll32.exe\",\"fileVersion\":\"10.0.14393.0 (rs1_release.160715-1616)\",\"description\":\"Windows host process (Rundll32)\",\"product\":\"Microsoft\u00ae Windows\u00ae Operating System\",\"company\":\"Microsoft Corporation\",\"originalFileName\":\"RUNDLL32.EXE\",\"commandLine\":\"\\\"C:\\\\Windows\\\\System32\\\\rundll32.exe\\\" C:\\\\windows\\\\System32\\\\comsvcs.dll MiniDump 868 C:\\\\Users\\\\ADMINI~1\\\\AppData\\\\Local\\\\Temp\\\\lsass-comsvcs.dmp full\",\"currentDirectory\":\"C:\\\\Users\\\\Administrator\\\\AppData\\\\Local\\\\Temp\\\\\",\"user\":\"ATTACKRANGE\\\\Administrator\",\"logonGuid\":\"{D28789B6-7CD8-5FA1-59E7-0A0000000000}\",\"logonId\":\"0xae759\",\"terminalSessionId\":\"0\",\"integrityLevel\":\"High\",\"hashes\":\"MD5=C7645D43451C6D94D87F4D07BDE59C89,SHA256=495BBA47FC43EE23054FCD419F2F00457162D1C04296900C6AEA551102A810F3,IMPHASH=7D1CE1BAFE48B63D9D19E8E0E5DF3E6C\",\"parentProcessGuid\":\"{D28789B6-7CDE-5FA1-2101-000000008801}\",\"parentProcessId\":\"3184\",\"parentImage\":\"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\",\"parentCommandLine\":\"\\\"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\\" & {C:\\\\Windows\\\\System32\\\\rundll32.exe C:\\\\windows\\\\System32\\\\comsvcs.dll, MiniDump (Get-Process lsass).id $env:TEMP\\\\lsass-comsvcs.dmp full} \"}},\"soar_replay\":{\"fingerprint\":\"c0dcdfc81ce06e0285c4c0414ce5e13113c96fa93ed030da696dfdc8a157fde4\",\"source_file\":\"C:\\\\Projects\\\\wazuh-soar\\\\staging\\\\windows-sysmon.staging.log\",\"start_line\":5646,\"end_line\":5646,\"is_multiline\":false,\"replayed_at\":\"2026-12-29T18:54:15.691669+00:00\",\"test_batch\":\"phase3_6a\"}}",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2026-12-29T18:54:32.008Z",
+      "location": "C:\\Projects\\wazuh-soar\\ingest\\sysmon_replay.jsonl",
+      "id": "1798570472.2781666",
+      "timestamp": "2026-12-29T18:54:32.008+0000"
+    },
+    "sort": [
+      1798570472008,
+      "zz4nw6IBpkEhI5yTibdM"
+    ]
+  },
+  {
+    "_index": "wazuh-alerts-4.x-2026.12.29",
+    "_id": "0D4nw6IBpkEhI5yTibdM",
+    "_score": null,
+    "_source": {
+      "agent": {
+        "ip": "127.0.0.1",
+        "name": "GooningMachine",
+        "id": "001"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "data": {
+        "win": {
+          "eventdata": {
+            "originalFileName": "Cmd.Exe",
+            "image": "C:\\Windows\\System32\\cmd.exe",
+            "product": "Microsoft\u00ae Windows\u00ae Operating System",
+            "parentProcessGuid": "{D28789B6-7CD9-5FA1-FC00-000000008801}",
+            "description": "Windows Command Processor",
+            "logonGuid": "{D28789B6-7CD8-5FA1-59E7-0A0000000000}",
+            "parentCommandLine": "\"powershell.exe\" -noninteractive -encodedcommand WwBDAG8AbgBzAG8AbABlAF0AOgA6AEkAbgBwAHUAdABFAG4AYwBvAGQAaQBuAGcAIAA9ACAATgBlAHcALQBPAGIAagBlAGMAdAAgAFQAZQB4AHQALgBVAFQARgA4AEUAbgBjAG8AZABpAG4AZwAgACQAZgBhAGwAcwBlADsAIABJAG0AcABvAHIAdAAtAE0AbwBkAHUAbABlACAAIgBDADoAXABBAHQAbwBtAGkAYwBSAGUAZABUAGUAYQBtAFwAaQBuAHYAbwBrAGUALQBhAHQAbwBtAGkAYwByAGUAZAB0AGUAYQBtAFwASQBuAHYAbwBrAGUALQBBAHQAbwBtAGkAYwBSAGUAZABUAGUAYQBtAC4AcABzAGQAMQAiACAALQBGAG8AcgBjAGUACgBJAG4AdgBvAGsAZQAtAEEAdABvAG0AaQBjAFQAZQBzAHQAIAAiAFQAMQAwADAAMwAuADAAMAAxACIAIAAtAEMAbwBuAGYAaQByAG0AOgAkAGYAYQBsAHMAZQAgAC0AVABpAG0AZQBvAHUAdABTAGUAYwBvAG4AZABzACAAMwAwADAAIAAtAEUAeABlAGMAdQB0AGkAbwBuAEwAbwBnAFAAYQB0AGgAIABDADoAXABBAHQAbwBtAGkAYwBSAGUAZABUAGUAYQBtAFwAYQB0AGMAXwBlAHgAZQBjAHUAdABpAG8AbgAuAGMAcwB2AA==",
+            "processGuid": "{D28789B6-7CDA-5FA1-0A01-000000008801}",
+            "logonId": "0xae759",
+            "parentProcessId": "2612",
+            "processId": "2632",
+            "currentDirectory": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\",
+            "utcTime": "2020-11-03 15:52:58.550",
+            "hashes": "MD5=F4F684066175B77E0C3A000549D2922C,SHA256=935C1861DF1F4018D698E8B65ABFA02D7E9037D8F68CA3C2065B6CA165D44AD2,IMPHASH=3062ED732D4B25D1C64F084DAC97D37A",
+            "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "ruleName": "-",
+            "company": "Microsoft Corporation",
+            "commandLine": "\"C:\\Windows\\system32\\cmd.exe\" /c \"C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\wce.exe -o %%temp%%\\wce-output.txt\" ",
+            "integrityLevel": "High",
+            "fileVersion": "10.0.14393.0 (rs1_release.160715-1616)",
+            "user": "ATTACKRANGE\\Administrator",
+            "terminalSessionId": "0"
+          },
+          "system": {
+            "eventID": "1",
+            "keywords": "0x8000000000000000",
+            "providerGuid": "{5770385F-C22A-43E0-BF4C-06F5698FFBD9}",
+            "level": "4",
+            "channel": "Microsoft-Windows-Sysmon/Operational",
+            "opcode": "0",
+            "version": "5",
+            "systemTime": "2020-11-03T15:52:58.552189200Z",
+            "eventRecordID": "5104",
+            "threadID": "3460",
+            "computer": "win-dc-807.attackrange.local",
+            "task": "1",
+            "processID": "2152",
+            "securityUserID": "S-1-5-18",
+            "providerName": "Microsoft-Windows-Sysmon"
+          }
+        },
+        "soar_replay": {
+          "fingerprint": "bfff02a896f7db54827ea6b66b1afa76ac61ca5d3f923d644f57d2f9e8c6f9af",
+          "start_line": "5168",
+          "replayed_at": "2026-12-29T18:54:15.691669+00:00",
+          "is_multiline": "false",
+          "test_batch": "phase3_6a",
+          "source_file": "C:\\Projects\\wazuh-soar\\staging\\windows-sysmon.staging.log",
+          "end_line": "5168"
+        }
+      },
+      "rule": {
+        "firedtimes": 1,
+        "mail": false,
+        "level": 8,
+        "description": "Sysmon Replay - Event 1: Wrapper command invoking credential-dumping tool (C:\\Windows\\System32\\cmd.exe)",
+        "groups": [
+          "sysmon_replay",
+          "windows_replay",
+          "sysmon_replay_eid1_wrapper",
+          "credential_access"
+        ],
+        "mitre": {
+          "technique": [
+            "LSASS Memory"
+          ],
+          "id": [
+            "T1003.001"
+          ],
+          "tactic": [
+            "Credential Access"
+          ]
+        },
+        "id": "100135"
+      },
+      "decoder": {
+        "name": "json"
+      },
+      "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Sysmon\",\"providerGuid\":\"{5770385F-C22A-43E0-BF4C-06F5698FFBD9}\",\"eventID\":\"1\",\"version\":\"5\",\"level\":\"4\",\"task\":\"1\",\"opcode\":\"0\",\"keywords\":\"0x8000000000000000\",\"systemTime\":\"2020-11-03T15:52:58.552189200Z\",\"eventRecordID\":\"5104\",\"processID\":\"2152\",\"threadID\":\"3460\",\"channel\":\"Microsoft-Windows-Sysmon/Operational\",\"computer\":\"win-dc-807.attackrange.local\",\"securityUserID\":\"S-1-5-18\"},\"eventdata\":{\"ruleName\":\"-\",\"utcTime\":\"2020-11-03 15:52:58.550\",\"processGuid\":\"{D28789B6-7CDA-5FA1-0A01-000000008801}\",\"processId\":\"2632\",\"image\":\"C:\\\\Windows\\\\System32\\\\cmd.exe\",\"fileVersion\":\"10.0.14393.0 (rs1_release.160715-1616)\",\"description\":\"Windows Command Processor\",\"product\":\"Microsoft\u00ae Windows\u00ae Operating System\",\"company\":\"Microsoft Corporation\",\"originalFileName\":\"Cmd.Exe\",\"commandLine\":\"\\\"C:\\\\Windows\\\\system32\\\\cmd.exe\\\" /c \\\"C:\\\\AtomicRedTeam\\\\atomics\\\\T1003.001\\\\bin\\\\wce.exe -o %%temp%%\\\\wce-output.txt\\\" \",\"currentDirectory\":\"C:\\\\Users\\\\ADMINI~1\\\\AppData\\\\Local\\\\Temp\\\\\",\"user\":\"ATTACKRANGE\\\\Administrator\",\"logonGuid\":\"{D28789B6-7CD8-5FA1-59E7-0A0000000000}\",\"logonId\":\"0xae759\",\"terminalSessionId\":\"0\",\"integrityLevel\":\"High\",\"hashes\":\"MD5=F4F684066175B77E0C3A000549D2922C,SHA256=935C1861DF1F4018D698E8B65ABFA02D7E9037D8F68CA3C2065B6CA165D44AD2,IMPHASH=3062ED732D4B25D1C64F084DAC97D37A\",\"parentProcessGuid\":\"{D28789B6-7CD9-5FA1-FC00-000000008801}\",\"parentProcessId\":\"2612\",\"parentImage\":\"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\",\"parentCommandLine\":\"\\\"powershell.exe\\\" -noninteractive -encodedcommand WwBDAG8AbgBzAG8AbABlAF0AOgA6AEkAbgBwAHUAdABFAG4AYwBvAGQAaQBuAGcAIAA9ACAATgBlAHcALQBPAGIAagBlAGMAdAAgAFQAZQB4AHQALgBVAFQARgA4AEUAbgBjAG8AZABpAG4AZwAgACQAZgBhAGwAcwBlADsAIABJAG0AcABvAHIAdAAtAE0AbwBkAHUAbABlACAAIgBDADoAXABBAHQAbwBtAGkAYwBSAGUAZABUAGUAYQBtAFwAaQBuAHYAbwBrAGUALQBhAHQAbwBtAGkAYwByAGUAZAB0AGUAYQBtAFwASQBuAHYAbwBrAGUALQBBAHQAbwBtAGkAYwBSAGUAZABUAGUAYQBtAC4AcABzAGQAMQAiACAALQBGAG8AcgBjAGUACgBJAG4AdgBvAGsAZQAtAEEAdABvAG0AaQBjAFQAZQBzAHQAIAAiAFQAMQAwADAAMwAuADAAMAAxACIAIAAtAEMAbwBuAGYAaQByAG0AOgAkAGYAYQBsAHMAZQAgAC0AVABpAG0AZQBvAHUAdABTAGUAYwBvAG4AZABzACAAMwAwADAAIAAtAEUAeABlAGMAdQB0AGkAbwBuAEwAbwBnAFAAYQB0AGgAIABDADoAXABBAHQAbwBtAGkAYwBSAGUAZABUAGUAYQBtAFwAYQB0AGMAXwBlAHgAZQBjAHUAdABpAG8AbgAuAGMAcwB2AA==\"}},\"soar_replay\":{\"fingerprint\":\"bfff02a896f7db54827ea6b66b1afa76ac61ca5d3f923d644f57d2f9e8c6f9af\",\"source_file\":\"C:\\\\Projects\\\\wazuh-soar\\\\staging\\\\windows-sysmon.staging.log\",\"start_line\":5168,\"end_line\":5168,\"is_multiline\":false,\"replayed_at\":\"2026-12-29T18:54:15.691669+00:00\",\"test_batch\":\"phase3_6a\"}}",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2026-12-29T18:54:32.028Z",
+      "location": "C:\\Projects\\wazuh-soar\\ingest\\sysmon_replay.jsonl",
+      "id": "1798570472.2786548",
+      "timestamp": "2026-12-29T18:54:32.028+0000"
+    },
+    "sort": [
+      1798570472028,
+      "0D4nw6IBpkEhI5yTibdM"
+    ]
+  },
+  {
+    "_index": "wazuh-alerts-4.x-2026.12.29",
+    "_id": "0T4nw6IBpkEhI5yTibdM",
+    "_score": null,
+    "_source": {
+      "agent": {
+        "ip": "127.0.0.1",
+        "name": "GooningMachine",
+        "id": "001"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "data": {
+        "win": {
+          "eventdata": {
+            "originalFileName": "-",
+            "image": "C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\wce.exe",
+            "product": "-",
+            "parentProcessGuid": "{D28789B6-7CDA-5FA1-0A01-000000008801}",
+            "description": "-",
+            "logonGuid": "{D28789B6-7CD8-5FA1-59E7-0A0000000000}",
+            "parentCommandLine": "\"C:\\Windows\\system32\\cmd.exe\" /c \"C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\wce.exe -o %temp%\\wce-output.txt\" ",
+            "processGuid": "{D28789B6-7CDA-5FA1-0B01-000000008801}",
+            "logonId": "0xae759",
+            "parentProcessId": "2632",
+            "processId": "1112",
+            "currentDirectory": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\",
+            "utcTime": "2020-11-03 15:52:58.556",
+            "hashes": "MD5=BE9387BF647993E501C5D78E49BD4AB5,SHA256=C6333C684762ED4B4129C7F9F49C88C33384B66DFB1F100E459EC6F18526DFF7,IMPHASH=8AB93B061287C79F3088C5BC7E7D97ED",
+            "parentImage": "C:\\Windows\\System32\\cmd.exe",
+            "ruleName": "-",
+            "company": "-",
+            "commandLine": "C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\wce.exe  -o C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\wce-output.txt ",
+            "integrityLevel": "High",
+            "fileVersion": "-",
+            "user": "ATTACKRANGE\\Administrator",
+            "terminalSessionId": "0"
+          },
+          "system": {
+            "eventID": "1",
+            "keywords": "0x8000000000000000",
+            "providerGuid": "{5770385F-C22A-43E0-BF4C-06F5698FFBD9}",
+            "level": "4",
+            "channel": "Microsoft-Windows-Sysmon/Operational",
+            "opcode": "0",
+            "version": "5",
+            "systemTime": "2020-11-03T15:52:58.562082800Z",
+            "eventRecordID": "5118",
+            "threadID": "3460",
+            "computer": "win-dc-807.attackrange.local",
+            "task": "1",
+            "processID": "2152",
+            "securityUserID": "S-1-5-18",
+            "providerName": "Microsoft-Windows-Sysmon"
+          }
+        },
+        "soar_replay": {
+          "fingerprint": "903dfb868e9ab2645964db9a5e64a29daec4ab7c482d3cfd29f7d6f407bb7dc0",
+          "start_line": "5154",
+          "replayed_at": "2026-12-29T18:54:15.691669+00:00",
+          "is_multiline": "false",
+          "test_batch": "phase3_6a",
+          "source_file": "C:\\Projects\\wazuh-soar\\staging\\windows-sysmon.staging.log",
+          "end_line": "5154"
+        }
+      },
+      "rule": {
+        "firedtimes": 1,
+        "mail": false,
+        "level": 10,
+        "description": "Sysmon Replay - Event 1: Known credential-dumping tool binary executed (C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\wce.exe)",
+        "groups": [
+          "sysmon_replay",
+          "windows_replay",
+          "sysmon_replay_eid1_tool",
+          "credential_access"
+        ],
+        "mitre": {
+          "technique": [
+            "LSASS Memory"
+          ],
+          "id": [
+            "T1003.001"
+          ],
+          "tactic": [
+            "Credential Access"
+          ]
+        },
+        "id": "100133"
+      },
+      "decoder": {
+        "name": "json"
+      },
+      "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Sysmon\",\"providerGuid\":\"{5770385F-C22A-43E0-BF4C-06F5698FFBD9}\",\"eventID\":\"1\",\"version\":\"5\",\"level\":\"4\",\"task\":\"1\",\"opcode\":\"0\",\"keywords\":\"0x8000000000000000\",\"systemTime\":\"2020-11-03T15:52:58.562082800Z\",\"eventRecordID\":\"5118\",\"processID\":\"2152\",\"threadID\":\"3460\",\"channel\":\"Microsoft-Windows-Sysmon/Operational\",\"computer\":\"win-dc-807.attackrange.local\",\"securityUserID\":\"S-1-5-18\"},\"eventdata\":{\"ruleName\":\"-\",\"utcTime\":\"2020-11-03 15:52:58.556\",\"processGuid\":\"{D28789B6-7CDA-5FA1-0B01-000000008801}\",\"processId\":\"1112\",\"image\":\"C:\\\\AtomicRedTeam\\\\atomics\\\\T1003.001\\\\bin\\\\wce.exe\",\"fileVersion\":\"-\",\"description\":\"-\",\"product\":\"-\",\"company\":\"-\",\"originalFileName\":\"-\",\"commandLine\":\"C:\\\\AtomicRedTeam\\\\atomics\\\\T1003.001\\\\bin\\\\wce.exe  -o C:\\\\Users\\\\ADMINI~1\\\\AppData\\\\Local\\\\Temp\\\\wce-output.txt \",\"currentDirectory\":\"C:\\\\Users\\\\ADMINI~1\\\\AppData\\\\Local\\\\Temp\\\\\",\"user\":\"ATTACKRANGE\\\\Administrator\",\"logonGuid\":\"{D28789B6-7CD8-5FA1-59E7-0A0000000000}\",\"logonId\":\"0xae759\",\"terminalSessionId\":\"0\",\"integrityLevel\":\"High\",\"hashes\":\"MD5=BE9387BF647993E501C5D78E49BD4AB5,SHA256=C6333C684762ED4B4129C7F9F49C88C33384B66DFB1F100E459EC6F18526DFF7,IMPHASH=8AB93B061287C79F3088C5BC7E7D97ED\",\"parentProcessGuid\":\"{D28789B6-7CDA-5FA1-0A01-000000008801}\",\"parentProcessId\":\"2632\",\"parentImage\":\"C:\\\\Windows\\\\System32\\\\cmd.exe\",\"parentCommandLine\":\"\\\"C:\\\\Windows\\\\system32\\\\cmd.exe\\\" /c \\\"C:\\\\AtomicRedTeam\\\\atomics\\\\T1003.001\\\\bin\\\\wce.exe -o %temp%\\\\wce-output.txt\\\" \"}},\"soar_replay\":{\"fingerprint\":\"903dfb868e9ab2645964db9a5e64a29daec4ab7c482d3cfd29f7d6f407bb7dc0\",\"source_file\":\"C:\\\\Projects\\\\wazuh-soar\\\\staging\\\\windows-sysmon.staging.log\",\"start_line\":5154,\"end_line\":5154,\"is_multiline\":false,\"replayed_at\":\"2026-12-29T18:54:15.691669+00:00\",\"test_batch\":\"phase3_6a\"}}",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2026-12-29T18:54:32.028Z",
+      "location": "C:\\Projects\\wazuh-soar\\ingest\\sysmon_replay.jsonl",
+      "id": "1798570472.2792458",
+      "timestamp": "2026-12-29T18:54:32.028+0000"
+    },
+    "sort": [
+      1798570472028,
+      "0T4nw6IBpkEhI5yTibdM"
+    ]
+  },
+  {
+    "_index": "wazuh-alerts-4.x-2026.12.29",
+    "_id": "0j4nw6IBpkEhI5yTibdM",
+    "_score": null,
+    "_source": {
+      "agent": {
+        "ip": "127.0.0.1",
+        "name": "GooningMachine",
+        "id": "001"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "data": {
+        "win": {
+          "eventdata": {
+            "image": "C:\\Windows\\system32\\taskmgr.exe",
+            "processGuid": "{29E67E80-16F9-601B-3D38-00000000A301}",
+            "processId": "4400",
+            "utcTime": "2021-02-03 21:34:57.910",
+            "targetFilename": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\2\\lsass (2).DMP",
+            "ruleName": "-",
+            "creationUtcTime": "2021-02-03 21:34:57.910"
+          },
+          "system": {
+            "eventID": "11",
+            "keywords": "0x8000000000000000",
+            "providerGuid": "{5770385F-C22A-43E0-BF4C-06F5698FFBD9}",
+            "level": "4",
+            "channel": "Microsoft-Windows-Sysmon/Operational",
+            "opcode": "0",
+            "version": "2",
+            "systemTime": "2021-02-03T21:34:57.924440800Z",
+            "eventRecordID": "205112",
+            "threadID": "3264",
+            "computer": "win-dc-262.attackrange.local",
+            "task": "11",
+            "processID": "2868",
+            "securityUserID": "S-1-5-18",
+            "providerName": "Microsoft-Windows-Sysmon"
+          }
+        },
+        "soar_replay": {
+          "fingerprint": "3687fd1fdcf8c2996086986cb13097f53ef05999ea20a543f9a59596b0f97c68",
+          "start_line": "7931",
+          "replayed_at": "2026-12-29T18:54:15.691669+00:00",
+          "is_multiline": "false",
+          "test_batch": "phase3_6a",
+          "source_file": "C:\\Projects\\wazuh-soar\\staging\\windows-sysmon.staging.log",
+          "end_line": "7931"
+        }
+      },
+      "rule": {
+        "firedtimes": 1,
+        "mail": false,
+        "level": 10,
+        "description": "Sysmon Replay - Event 11: Possible LSASS memory dump file created (C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\2\\lsass (2).DMP) by C:\\Windows\\system32\\taskmgr.exe",
+        "groups": [
+          "sysmon_replay",
+          "windows_replay",
+          "sysmon_replay_eid11_dump",
+          "credential_access"
+        ],
+        "mitre": {
+          "technique": [
+            "LSASS Memory"
+          ],
+          "id": [
+            "T1003.001"
+          ],
+          "tactic": [
+            "Credential Access"
+          ]
+        },
+        "id": "100142"
+      },
+      "decoder": {
+        "name": "json"
+      },
+      "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Sysmon\",\"providerGuid\":\"{5770385F-C22A-43E0-BF4C-06F5698FFBD9}\",\"eventID\":\"11\",\"version\":\"2\",\"level\":\"4\",\"task\":\"11\",\"opcode\":\"0\",\"keywords\":\"0x8000000000000000\",\"systemTime\":\"2021-02-03T21:34:57.924440800Z\",\"eventRecordID\":\"205112\",\"processID\":\"2868\",\"threadID\":\"3264\",\"channel\":\"Microsoft-Windows-Sysmon/Operational\",\"computer\":\"win-dc-262.attackrange.local\",\"securityUserID\":\"S-1-5-18\"},\"eventdata\":{\"ruleName\":\"-\",\"utcTime\":\"2021-02-03 21:34:57.910\",\"processGuid\":\"{29E67E80-16F9-601B-3D38-00000000A301}\",\"processId\":\"4400\",\"image\":\"C:\\\\Windows\\\\system32\\\\taskmgr.exe\",\"targetFilename\":\"C:\\\\Users\\\\ADMINI~1\\\\AppData\\\\Local\\\\Temp\\\\2\\\\lsass (2).DMP\",\"creationUtcTime\":\"2021-02-03 21:34:57.910\"}},\"soar_replay\":{\"fingerprint\":\"3687fd1fdcf8c2996086986cb13097f53ef05999ea20a543f9a59596b0f97c68\",\"source_file\":\"C:\\\\Projects\\\\wazuh-soar\\\\staging\\\\windows-sysmon.staging.log\",\"start_line\":7931,\"end_line\":7931,\"is_multiline\":false,\"replayed_at\":\"2026-12-29T18:54:15.691669+00:00\",\"test_batch\":\"phase3_6a\"}}",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2026-12-29T18:54:32.057Z",
+      "location": "C:\\Projects\\wazuh-soar\\ingest\\sysmon_replay.jsonl",
+      "id": "1798570472.2796785",
+      "timestamp": "2026-12-29T18:54:32.057+0000"
+    },
+    "sort": [
+      1798570472057,
+      "0j4nw6IBpkEhI5yTibdM"
+    ]
+  },
+  {
+    "_index": "wazuh-alerts-4.x-2026.12.29",
+    "_id": "0z4nw6IBpkEhI5yTibdM",
+    "_score": null,
+    "_source": {
+      "agent": {
+        "ip": "127.0.0.1",
+        "name": "GooningMachine",
+        "id": "001"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "data": {
+        "win": {
+          "eventdata": {
+            "image": "C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\Outflank-Dumpert.exe",
+            "processGuid": "{D28789B6-7CDF-5FA1-2701-000000008801}",
+            "processId": "4540",
+            "utcTime": "2020-11-03 15:53:03.143",
+            "targetFilename": "C:\\Windows\\Temp\\dumpert.dmp",
+            "ruleName": "-",
+            "creationUtcTime": "2020-11-03 15:53:03.143"
+          },
+          "system": {
+            "eventID": "11",
+            "keywords": "0x8000000000000000",
+            "providerGuid": "{5770385F-C22A-43E0-BF4C-06F5698FFBD9}",
+            "level": "4",
+            "channel": "Microsoft-Windows-Sysmon/Operational",
+            "opcode": "0",
+            "version": "2",
+            "systemTime": "2020-11-03T15:53:03.146770900Z",
+            "eventRecordID": "5575",
+            "threadID": "3460",
+            "computer": "win-dc-807.attackrange.local",
+            "task": "11",
+            "processID": "2152",
+            "securityUserID": "S-1-5-18",
+            "providerName": "Microsoft-Windows-Sysmon"
+          }
+        },
+        "soar_replay": {
+          "fingerprint": "3dad7fc971c8738e7b246b66dbfd42500cad729cec93e469b51ef6f64d7a4cfa",
+          "start_line": "5606",
+          "replayed_at": "2026-12-29T18:54:15.691669+00:00",
+          "is_multiline": "false",
+          "test_batch": "phase3_6a",
+          "source_file": "C:\\Projects\\wazuh-soar\\staging\\windows-sysmon.staging.log",
+          "end_line": "5606"
+        }
+      },
+      "rule": {
+        "firedtimes": 2,
+        "mail": false,
+        "level": 10,
+        "description": "Sysmon Replay - Event 11: Possible LSASS memory dump file created (C:\\Windows\\Temp\\dumpert.dmp) by C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\Outflank-Dumpert.exe",
+        "groups": [
+          "sysmon_replay",
+          "windows_replay",
+          "sysmon_replay_eid11_dump",
+          "credential_access"
+        ],
+        "mitre": {
+          "technique": [
+            "LSASS Memory"
+          ],
+          "id": [
+            "T1003.001"
+          ],
+          "tactic": [
+            "Credential Access"
+          ]
+        },
+        "id": "100142"
+      },
+      "decoder": {
+        "name": "json"
+      },
+      "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Sysmon\",\"providerGuid\":\"{5770385F-C22A-43E0-BF4C-06F5698FFBD9}\",\"eventID\":\"11\",\"version\":\"2\",\"level\":\"4\",\"task\":\"11\",\"opcode\":\"0\",\"keywords\":\"0x8000000000000000\",\"systemTime\":\"2020-11-03T15:53:03.146770900Z\",\"eventRecordID\":\"5575\",\"processID\":\"2152\",\"threadID\":\"3460\",\"channel\":\"Microsoft-Windows-Sysmon/Operational\",\"computer\":\"win-dc-807.attackrange.local\",\"securityUserID\":\"S-1-5-18\"},\"eventdata\":{\"ruleName\":\"-\",\"utcTime\":\"2020-11-03 15:53:03.143\",\"processGuid\":\"{D28789B6-7CDF-5FA1-2701-000000008801}\",\"processId\":\"4540\",\"image\":\"C:\\\\AtomicRedTeam\\\\atomics\\\\T1003.001\\\\bin\\\\Outflank-Dumpert.exe\",\"targetFilename\":\"C:\\\\Windows\\\\Temp\\\\dumpert.dmp\",\"creationUtcTime\":\"2020-11-03 15:53:03.143\"}},\"soar_replay\":{\"fingerprint\":\"3dad7fc971c8738e7b246b66dbfd42500cad729cec93e469b51ef6f64d7a4cfa\",\"source_file\":\"C:\\\\Projects\\\\wazuh-soar\\\\staging\\\\windows-sysmon.staging.log\",\"start_line\":5606,\"end_line\":5606,\"is_multiline\":false,\"replayed_at\":\"2026-12-29T18:54:15.691669+00:00\",\"test_batch\":\"phase3_6a\"}}",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2026-12-29T18:54:32.069Z",
+      "location": "C:\\Projects\\wazuh-soar\\ingest\\sysmon_replay.jsonl",
+      "id": "1798570472.2799479",
+      "timestamp": "2026-12-29T18:54:32.069+0000"
+    },
+    "sort": [
+      1798570472069,
+      "0z4nw6IBpkEhI5yTibdM"
+    ]
+  },
+  {
+    "_index": "wazuh-alerts-4.x-2026.12.29",
+    "_id": "1D4nw6IBpkEhI5yTibdM",
+    "_score": null,
+    "_source": {
+      "agent": {
+        "ip": "127.0.0.1",
+        "name": "GooningMachine",
+        "id": "001"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "data": {
+        "win": {
+          "eventdata": {
+            "sourceThreadId": "6660",
+            "grantedAccess": "0x1fffff",
+            "targetProcessGUID": "{29E67E80-7CBD-6019-0B00-00000000A301}",
+            "targetProcessId": "856",
+            "utcTime": "2021-02-03 16:51:14.681",
+            "ruleName": "-",
+            "sourceProcessId": "6172",
+            "sourceImage": "C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\notprocdump64.exe",
+            "targetImage": "C:\\Windows\\system32\\lsass.exe",
+            "sourceProcessGUID": "{29E67E80-D482-601A-4E30-00000000A301}",
+            "callTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+a5a94|C:\\Windows\\SYSTEM32\\ntdll.dll+6cd1a|C:\\Windows\\System32\\KERNEL32.DLL+1cff8|C:\\Windows\\System32\\KERNEL32.DLL+25a87|C:\\Windows\\SYSTEM32\\dbgcore.DLL+15a38|C:\\Windows\\SYSTEM32\\dbgcore.DLL+e3f5|C:\\Windows\\SYSTEM32\\dbgcore.DLL+b027|C:\\Windows\\SYSTEM32\\dbgcore.DLL+5db1|C:\\Windows\\SYSTEM32\\dbgcore.DLL+67d3|C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\notprocdump64.exe+13110|C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\notprocdump64.exe+12b45|C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\notprocdump64.exe+12a65|C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\notprocdump64.exe+12722|C:\\Windows\\System32\\KERNEL32.DLL+84d4|C:\\Windows\\SYSTEM32\\ntdll.dll+51791"
+          },
+          "system": {
+            "eventID": "10",
+            "keywords": "0x8000000000000000",
+            "providerGuid": "{5770385F-C22A-43E0-BF4C-06F5698FFBD9}",
+            "level": "4",
+            "channel": "Microsoft-Windows-Sysmon/Operational",
+            "opcode": "0",
+            "version": "3",
+            "systemTime": "2021-02-03T16:51:14.692167300Z",
+            "eventRecordID": "180245",
+            "threadID": "3264",
+            "computer": "win-dc-262.attackrange.local",
+            "task": "10",
+            "processID": "2868",
+            "securityUserID": "S-1-5-18",
+            "providerName": "Microsoft-Windows-Sysmon"
+          }
+        },
+        "soar_replay": {
+          "fingerprint": "efaeab85ad0f879b2cd5570532a8ce05b1889c8ef8cc9837e600c2e79b8755ef",
+          "start_line": "7585",
+          "replayed_at": "2026-12-29T18:54:15.691669+00:00",
+          "is_multiline": "false",
+          "test_batch": "phase3_6a",
+          "source_file": "C:\\Projects\\wazuh-soar\\staging\\windows-sysmon.staging.log",
+          "end_line": "7585"
+        }
+      },
+      "rule": {
+        "firedtimes": 1,
+        "mail": true,
+        "level": 12,
+        "description": "Sysmon Replay - Event 10: Suspicious LSASS access by C:\\AtomicRedTeam\\atomics\\T1003.001\\bin\\notprocdump64.exe (0x1fffff) - possible credential dumping",
+        "groups": [
+          "sysmon_replay",
+          "windows_replay",
+          "sysmon_replay_lsass_suspicious",
+          "credential_access"
+        ],
+        "mitre": {
+          "technique": [
+            "LSASS Memory"
+          ],
+          "id": [
+            "T1003.001"
+          ],
+          "tactic": [
+            "Credential Access"
+          ]
+        },
+        "id": "100115"
+      },
+      "decoder": {
+        "name": "json"
+      },
+      "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Sysmon\",\"providerGuid\":\"{5770385F-C22A-43E0-BF4C-06F5698FFBD9}\",\"eventID\":\"10\",\"version\":\"3\",\"level\":\"4\",\"task\":\"10\",\"opcode\":\"0\",\"keywords\":\"0x8000000000000000\",\"systemTime\":\"2021-02-03T16:51:14.692167300Z\",\"eventRecordID\":\"180245\",\"processID\":\"2868\",\"threadID\":\"3264\",\"channel\":\"Microsoft-Windows-Sysmon/Operational\",\"computer\":\"win-dc-262.attackrange.local\",\"securityUserID\":\"S-1-5-18\"},\"eventdata\":{\"ruleName\":\"-\",\"utcTime\":\"2021-02-03 16:51:14.681\",\"sourceProcessGUID\":\"{29E67E80-D482-601A-4E30-00000000A301}\",\"sourceProcessId\":\"6172\",\"sourceThreadId\":\"6660\",\"sourceImage\":\"C:\\\\AtomicRedTeam\\\\atomics\\\\T1003.001\\\\bin\\\\notprocdump64.exe\",\"targetProcessGUID\":\"{29E67E80-7CBD-6019-0B00-00000000A301}\",\"targetProcessId\":\"856\",\"targetImage\":\"C:\\\\Windows\\\\system32\\\\lsass.exe\",\"grantedAccess\":\"0x1fffff\",\"callTrace\":\"C:\\\\Windows\\\\SYSTEM32\\\\ntdll.dll+a5a94|C:\\\\Windows\\\\SYSTEM32\\\\ntdll.dll+6cd1a|C:\\\\Windows\\\\System32\\\\KERNEL32.DLL+1cff8|C:\\\\Windows\\\\System32\\\\KERNEL32.DLL+25a87|C:\\\\Windows\\\\SYSTEM32\\\\dbgcore.DLL+15a38|C:\\\\Windows\\\\SYSTEM32\\\\dbgcore.DLL+e3f5|C:\\\\Windows\\\\SYSTEM32\\\\dbgcore.DLL+b027|C:\\\\Windows\\\\SYSTEM32\\\\dbgcore.DLL+5db1|C:\\\\Windows\\\\SYSTEM32\\\\dbgcore.DLL+67d3|C:\\\\AtomicRedTeam\\\\atomics\\\\T1003.001\\\\bin\\\\notprocdump64.exe+13110|C:\\\\AtomicRedTeam\\\\atomics\\\\T1003.001\\\\bin\\\\notprocdump64.exe+12b45|C:\\\\AtomicRedTeam\\\\atomics\\\\T1003.001\\\\bin\\\\notprocdump64.exe+12a65|C:\\\\AtomicRedTeam\\\\atomics\\\\T1003.001\\\\bin\\\\notprocdump64.exe+12722|C:\\\\Windows\\\\System32\\\\KERNEL32.DLL+84d4|C:\\\\Windows\\\\SYSTEM32\\\\ntdll.dll+51791\"}},\"soar_replay\":{\"fingerprint\":\"efaeab85ad0f879b2cd5570532a8ce05b1889c8ef8cc9837e600c2e79b8755ef\",\"source_file\":\"C:\\\\Projects\\\\wazuh-soar\\\\staging\\\\windows-sysmon.staging.log\",\"start_line\":7585,\"end_line\":7585,\"is_multiline\":false,\"replayed_at\":\"2026-12-29T18:54:15.691669+00:00\",\"test_batch\":\"phase3_6a\"}}",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2026-12-29T18:54:32.086Z",
+      "location": "C:\\Projects\\wazuh-soar\\ingest\\sysmon_replay.jsonl",
+      "id": "1798570472.2802176",
+      "timestamp": "2026-12-29T18:54:32.086+0000"
+    },
+    "sort": [
+      1798570472086,
+      "1D4nw6IBpkEhI5yTibdM"
+    ]
+  },
+  {
+    "_index": "wazuh-alerts-4.x-2026.12.29",
+    "_id": "1T4nw6IBpkEhI5yTibdM",
+    "_score": null,
+    "_source": {
+      "agent": {
+        "ip": "127.0.0.1",
+        "name": "GooningMachine",
+        "id": "001"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "data": {
+        "win": {
+          "eventdata": {
+            "targetProcessGuid": "{D28789B6-7C62-5FA1-0B00-000000008801}",
+            "targetProcessId": "868",
+            "startModule": "-",
+            "startAddress": "0x00000161B50D082C",
+            "utcTime": "2020-11-03 15:52:58.965",
+            "ruleName": "-",
+            "startFunction": "-",
+            "sourceProcessId": "4252",
+            "sourceImage": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\644c305e-30f4-470b-b616-d924c3206d1d.exe",
+            "newThreadId": "5072",
+            "sourceProcessGuid": "{D28789B6-7CDA-5FA1-0D01-000000008801}",
+            "targetImage": "C:\\Windows\\System32\\lsass.exe"
+          },
+          "system": {
+            "eventID": "8",
+            "keywords": "0x8000000000000000",
+            "providerGuid": "{5770385F-C22A-43E0-BF4C-06F5698FFBD9}",
+            "level": "4",
+            "channel": "Microsoft-Windows-Sysmon/Operational",
+            "opcode": "0",
+            "version": "2",
+            "systemTime": "2020-11-03T15:52:58.969523800Z",
+            "eventRecordID": "5232",
+            "threadID": "3460",
+            "computer": "win-dc-807.attackrange.local",
+            "task": "8",
+            "processID": "2152",
+            "securityUserID": "S-1-5-18",
+            "providerName": "Microsoft-Windows-Sysmon"
+          }
+        },
+        "soar_replay": {
+          "fingerprint": "0ade8bf81ee4b3abf0d8bef7b56fcaad5936154cabac2afd03a206940a5f983d",
+          "start_line": "5040",
+          "replayed_at": "2026-12-29T18:54:15.691669+00:00",
+          "is_multiline": "false",
+          "test_batch": "phase3_6a",
+          "source_file": "C:\\Projects\\wazuh-soar\\staging\\windows-sysmon.staging.log",
+          "end_line": "5040"
+        }
+      },
+      "rule": {
+        "firedtimes": 1,
+        "mail": true,
+        "level": 12,
+        "description": "Sysmon Replay - Event 8: Remote thread created in LSASS by C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\644c305e-30f4-470b-b616-d924c3206d1d.exe (StartModule: -, StartFunction: -)",
+        "groups": [
+          "sysmon_replay",
+          "windows_replay",
+          "sysmon_replay_eid8_lsass",
+          "process_injection"
+        ],
+        "mitre": {
+          "technique": [
+            "LSASS Memory",
+            "Process Injection"
+          ],
+          "id": [
+            "T1003.001",
+            "T1055"
+          ],
+          "tactic": [
+            "Credential Access",
+            "Defense Evasion",
+            "Privilege Escalation"
+          ]
+        },
+        "id": "100122"
+      },
+      "decoder": {
+        "name": "json"
+      },
+      "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Sysmon\",\"providerGuid\":\"{5770385F-C22A-43E0-BF4C-06F5698FFBD9}\",\"eventID\":\"8\",\"version\":\"2\",\"level\":\"4\",\"task\":\"8\",\"opcode\":\"0\",\"keywords\":\"0x8000000000000000\",\"systemTime\":\"2020-11-03T15:52:58.969523800Z\",\"eventRecordID\":\"5232\",\"processID\":\"2152\",\"threadID\":\"3460\",\"channel\":\"Microsoft-Windows-Sysmon/Operational\",\"computer\":\"win-dc-807.attackrange.local\",\"securityUserID\":\"S-1-5-18\"},\"eventdata\":{\"ruleName\":\"-\",\"utcTime\":\"2020-11-03 15:52:58.965\",\"sourceProcessGuid\":\"{D28789B6-7CDA-5FA1-0D01-000000008801}\",\"sourceProcessId\":\"4252\",\"sourceImage\":\"C:\\\\Users\\\\ADMINI~1\\\\AppData\\\\Local\\\\Temp\\\\644c305e-30f4-470b-b616-d924c3206d1d.exe\",\"targetProcessGuid\":\"{D28789B6-7C62-5FA1-0B00-000000008801}\",\"targetProcessId\":\"868\",\"targetImage\":\"C:\\\\Windows\\\\System32\\\\lsass.exe\",\"newThreadId\":\"5072\",\"startAddress\":\"0x00000161B50D082C\",\"startModule\":\"-\",\"startFunction\":\"-\"}},\"soar_replay\":{\"fingerprint\":\"0ade8bf81ee4b3abf0d8bef7b56fcaad5936154cabac2afd03a206940a5f983d\",\"source_file\":\"C:\\\\Projects\\\\wazuh-soar\\\\staging\\\\windows-sysmon.staging.log\",\"start_line\":5040,\"end_line\":5040,\"is_multiline\":false,\"replayed_at\":\"2026-12-29T18:54:15.691669+00:00\",\"test_batch\":\"phase3_6a\"}}",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2026-12-29T18:54:32.101Z",
+      "location": "C:\\Projects\\wazuh-soar\\ingest\\sysmon_replay.jsonl",
+      "id": "1798570472.2806542",
+      "timestamp": "2026-12-29T18:54:32.101+0000"
+    },
+    "sort": [
+      1798570472101,
+      "1T4nw6IBpkEhI5yTibdM"
+    ]
+  },
+  {
+    "_index": "wazuh-alerts-4.x-2026.12.29",
+    "_id": "1j4nw6IBpkEhI5yTibdM",
+    "_score": null,
+    "_source": {
+      "agent": {
+        "ip": "127.0.0.1",
+        "name": "GooningMachine",
+        "id": "001"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "data": {
+        "win": {
+          "eventdata": {
+            "sourceThreadId": "6212",
+            "grantedAccess": "0x1410",
+            "targetProcessGUID": "{29E67E80-7CBD-6019-0B00-00000000A301}",
+            "targetProcessId": "856",
+            "utcTime": "2021-02-03 21:34:49.785",
+            "ruleName": "-",
+            "sourceProcessId": "4400",
+            "sourceImage": "C:\\Windows\\system32\\taskmgr.exe",
+            "targetImage": "C:\\Windows\\system32\\lsass.exe",
+            "sourceProcessGUID": "{29E67E80-16F9-601B-3D38-00000000A301}",
+            "callTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+a5a94|C:\\Windows\\System32\\KERNELBASE.dll+221bd|C:\\Windows\\system32\\taskmgr.exe+b3bc|C:\\Windows\\system32\\taskmgr.exe+19544|C:\\Windows\\system32\\taskmgr.exe+1a290|C:\\Windows\\system32\\taskmgr.exe+19e20|C:\\Windows\\system32\\taskmgr.exe+1cc42|C:\\Windows\\system32\\taskmgr.exe+14fa9|C:\\Windows\\system32\\taskmgr.exe+2cdd3|C:\\Windows\\System32\\KERNEL32.DLL+84d4|C:\\Windows\\SYSTEM32\\ntdll.dll+51791"
+          },
+          "system": {
+            "eventID": "10",
+            "keywords": "0x8000000000000000",
+            "providerGuid": "{5770385F-C22A-43E0-BF4C-06F5698FFBD9}",
+            "level": "4",
+            "channel": "Microsoft-Windows-Sysmon/Operational",
+            "opcode": "0",
+            "version": "3",
+            "systemTime": "2021-02-03T21:34:49.786484900Z",
+            "eventRecordID": "204850",
+            "threadID": "3264",
+            "computer": "win-dc-262.attackrange.local",
+            "task": "10",
+            "processID": "2868",
+            "securityUserID": "S-1-5-18",
+            "providerName": "Microsoft-Windows-Sysmon"
+          }
+        },
+        "soar_replay": {
+          "fingerprint": "26a6f35ca3bda4a59e8e5eb1e2b149a97bc85dfc494e411ea9f33e84e80dbf64",
+          "start_line": "7869",
+          "replayed_at": "2026-12-29T18:54:15.691669+00:00",
+          "is_multiline": "false",
+          "test_batch": "phase3_6a",
+          "source_file": "C:\\Projects\\wazuh-soar\\staging\\windows-sysmon.staging.log",
+          "end_line": "7869"
+        }
+      },
+      "rule": {
+        "firedtimes": 1,
+        "mail": false,
+        "level": 7,
+        "description": "Sysmon Replay - Event 10: Elevated/dual-use LSASS access by C:\\Windows\\system32\\taskmgr.exe (0x1410) - analyst review",
+        "groups": [
+          "sysmon_replay",
+          "windows_replay",
+          "sysmon_replay_lsass_review"
+        ],
+        "id": "100114"
+      },
+      "decoder": {
+        "name": "json"
+      },
+      "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Sysmon\",\"providerGuid\":\"{5770385F-C22A-43E0-BF4C-06F5698FFBD9}\",\"eventID\":\"10\",\"version\":\"3\",\"level\":\"4\",\"task\":\"10\",\"opcode\":\"0\",\"keywords\":\"0x8000000000000000\",\"systemTime\":\"2021-02-03T21:34:49.786484900Z\",\"eventRecordID\":\"204850\",\"processID\":\"2868\",\"threadID\":\"3264\",\"channel\":\"Microsoft-Windows-Sysmon/Operational\",\"computer\":\"win-dc-262.attackrange.local\",\"securityUserID\":\"S-1-5-18\"},\"eventdata\":{\"ruleName\":\"-\",\"utcTime\":\"2021-02-03 21:34:49.785\",\"sourceProcessGUID\":\"{29E67E80-16F9-601B-3D38-00000000A301}\",\"sourceProcessId\":\"4400\",\"sourceThreadId\":\"6212\",\"sourceImage\":\"C:\\\\Windows\\\\system32\\\\taskmgr.exe\",\"targetProcessGUID\":\"{29E67E80-7CBD-6019-0B00-00000000A301}\",\"targetProcessId\":\"856\",\"targetImage\":\"C:\\\\Windows\\\\system32\\\\lsass.exe\",\"grantedAccess\":\"0x1410\",\"callTrace\":\"C:\\\\Windows\\\\SYSTEM32\\\\ntdll.dll+a5a94|C:\\\\Windows\\\\System32\\\\KERNELBASE.dll+221bd|C:\\\\Windows\\\\system32\\\\taskmgr.exe+b3bc|C:\\\\Windows\\\\system32\\\\taskmgr.exe+19544|C:\\\\Windows\\\\system32\\\\taskmgr.exe+1a290|C:\\\\Windows\\\\system32\\\\taskmgr.exe+19e20|C:\\\\Windows\\\\system32\\\\taskmgr.exe+1cc42|C:\\\\Windows\\\\system32\\\\taskmgr.exe+14fa9|C:\\\\Windows\\\\system32\\\\taskmgr.exe+2cdd3|C:\\\\Windows\\\\System32\\\\KERNEL32.DLL+84d4|C:\\\\Windows\\\\SYSTEM32\\\\ntdll.dll+51791\"}},\"soar_replay\":{\"fingerprint\":\"26a6f35ca3bda4a59e8e5eb1e2b149a97bc85dfc494e411ea9f33e84e80dbf64\",\"source_file\":\"C:\\\\Projects\\\\wazuh-soar\\\\staging\\\\windows-sysmon.staging.log\",\"start_line\":7869,\"end_line\":7869,\"is_multiline\":false,\"replayed_at\":\"2026-12-29T18:54:15.691669+00:00\",\"test_batch\":\"phase3_6a\"}}",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2026-12-29T18:54:32.116Z",
+      "location": "C:\\Projects\\wazuh-soar\\ingest\\sysmon_replay.jsonl",
+      "id": "1798570472.2809652",
+      "timestamp": "2026-12-29T18:54:32.116+0000"
+    },
+    "sort": [
+      1798570472116,
+      "1j4nw6IBpkEhI5yTibdM"
+    ]
+  }
+]

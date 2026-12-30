@@ -1,0 +1,34 @@
+Case Type,Computer,Event ID,Record ID,Pattern,Expected Rule,Expected Severity,Actual Rule,Actual Severity,MITRE,Result,Notes
+Real Dataset,win-dc-807.attackrange.local,10,721,Boot wininit.exe -> lsass.exe 0x1fffff,100118,3,100118,3,,PASS,Routine boot init lowered from lvl 7 (100114) to lvl 3 (100118)
+Real Dataset,win-dc-807.attackrange.local,10,722,Boot csrss.exe -> lsass.exe 0x1fffff,100116,3,100116,3,,PASS,Routine CSRSS registration lowered from lvl 7 (100114) to lvl 3 (100116)
+Real Dataset,win-dc-807.attackrange.local,10,924,Routine svchost.exe -> lsass.exe 0x1400,100113,3,100113,3,,PASS,Existing Phase 2 baseline unchanged
+Real Dataset,win-dc-807.attackrange.local,10,1122,PowerShell -> lsass.exe 0x1410 (no dump DLL),100119,8,100119,8,,PASS,Analyst review tier (lvl 8) instead of lvl 12; NOT suppressed
+Real Dataset,win-dc-262.attackrange.local,10,204850,taskmgr.exe -> lsass.exe 0x1410 (UI),100114,7,100114,7,,PASS,Remains lvl 7 review (no dbgcore.dll)
+Real Dataset,win-dc-262.attackrange.local,10,205111,taskmgr.exe -> lsass.exe 0x1fffff (UI),100114,7,100114,7,,PASS,Remains lvl 7 review (no dbgcore.dll)
+Real Dataset,win-dc-262.attackrange.local,10,205113,taskmgr.exe -> lsass.exe 0x1fffff (dbgcore.DLL dump),100117,12,100117,12,,PASS,"Escalated from lvl 7 (100114) to lvl 12 (100117, T1003.001)"
+Real Dataset,win-dc-807.attackrange.local,10,5435,procdump64.exe -> lsass.exe 0x1fffff,100115,12,100115,12,,PASS,Existing Phase 2 detection preserved
+Real Dataset,win-dc-262.attackrange.local,10,180245,notprocdump64.exe -> lsass.exe 0x1fffff,100115,12,100115,12,,PASS,Renamed ProcDump EID 10 detection preserved
+Real Dataset,win-dc-807.attackrange.local,10,5579,rundll32.exe comsvcs -> lsass.exe 0x1fffff,100115,12,100115,12,,PASS,comsvcs EID 10 detection preserved
+Real Dataset,win-dc-807.attackrange.local,10,5576,Outflank-Dumpert.exe -> lsass.exe 0x1fffff,100115,12,100115,12,,PASS,Dumpert EID 10 detection preserved
+Real Dataset,win-dc-807.attackrange.local,8,5249,Temp\644c305e.exe CreateRemoteThread -> lsass.exe,100122,12,100122,12,,PASS,Existing Phase 2 EID 8 detection preserved
+Real Dataset,win-dc-807.attackrange.local,10,34,Non-LSASS svchost.exe -> sysmon64.exe,100110,0,100110,0,,PASS,Non-LSASS ProcessAccess remains suppressed
+Real Dataset,win-dc-807.attackrange.local,1,5581,EID 1: mimikatz.exe sekurlsa::minidump (offline),100132,12,100132,12,,PASS,New EID 1 detection closes offline Mimikatz blind spot
+Real Dataset,win-dc-807.attackrange.local,1,5608,EID 1: pypykatz live lsa,100132,12,100132,12,,PASS,New EID 1 detection catches pypykatz execution
+Real Dataset,win-dc-807.attackrange.local,1,5535,EID 1: rundll32.exe comsvcs.dll MiniDump 868,100132,12,100132,12,,PASS,New EID 1 behavior detection for comsvcs MiniDump
+Real Dataset,win-dc-807.attackrange.local,1,5419,EID 1: procdump64.exe -ma lsass.exe,100132,12,100132,12,,PASS,New EID 1 behavior detection for procdump -ma lsass
+Real Dataset,win-dc-262.attackrange.local,1,180234,EID 1: notprocdump64.exe -ma lsass.exe,100132,12,100132,12,,PASS,New EID 1 behavior detection catches renamed binary
+Real Dataset,win-dc-807.attackrange.local,1,5118,EID 1: wce.exe -o wce-output.txt,100133,10,100133,10,,PASS,Supplementary known tool binary detection
+Real Dataset,win-dc-807.attackrange.local,1,5561,EID 1: Outflank-Dumpert.exe,100133,10,100133,10,,PASS,Supplementary known tool binary detection
+Real Dataset,win-dc-807.attackrange.local,1,5104,EID 1: cmd.exe /c wce.exe -o,100135,8,100135,8,,PASS,Wrapper command invoking wce.exe -o
+Real Dataset,win-dc-807.attackrange.local,1,5547,EID 1: cmd.exe /c Outflank-Dumpert.exe,100135,8,100135,8,,PASS,Wrapper command invoking Outflank-Dumpert.exe
+Real Dataset,win-dc-807.attackrange.local,1,96,EID 1: PowerShell -EncodedCommand (ordinary/ART),100130,0,100130,0,,PASS,Generic -EncodedCommand is NOT escalated to high severity
+Real Dataset,win-dc-807.attackrange.local,11,5434,EID 11: lsass_dump.dmp (procdump64),100142,10,100142,10,,PASS,New EID 11 LSASS dump file detection
+Real Dataset,win-dc-807.attackrange.local,11,5578,EID 11: lsass-comsvcs.dmp (rundll32),100142,10,100142,10,,PASS,New EID 11 LSASS dump file detection
+Real Dataset,win-dc-807.attackrange.local,11,5575,EID 11: dumpert.dmp (Outflank-Dumpert),100142,10,100142,10,,PASS,New EID 11 Dumpert dump file detection
+Real Dataset,win-dc-262.attackrange.local,11,205112,EID 11: lsass (2).DMP (taskmgr),100142,10,100142,10,,PASS,New EID 11 Task Manager LSASS dump file detection
+Real Dataset,win-dc-807.attackrange.local,1,1141,EID 1: C:\Users\Public\splunkd.exe (deferred),100130,0,100130,0,,PASS,Deferred Proposal 10 / non-T1003.001 masquerade
+Synthetic Edge,lab-host,10,SYN-CSRSS-SUSP,csrss.exe LSASS 0x1fffff with dbgcore.dll (must escalate to 100117 lvl 12),100117,12,100117,12,,PASS,Verifies guardrail does not over-suppress or miss suspicious variant
+Synthetic Edge,lab-host,10,SYN-WININIT-UNKNOWN,"wininit.exe LSASS 0x1fffff with UNKNOWN() frame (must stay lvl 7 review 100114, NOT lowered to 100118)",100114,7,100114,7,,PASS,Verifies guardrail does not over-suppress or miss suspicious variant
+Synthetic Edge,lab-host,10,SYN-PS-ALLACCESS,powershell.exe LSASS 0x1fffff (must stay lvl 12 rule 100115),100115,12,100115,12,,PASS,Verifies guardrail does not over-suppress or miss suspicious variant
+Synthetic Edge,lab-host,10,SYN-PS-COMSVCS,powershell.exe LSASS 0x1410 with comsvcs.dll (must stay lvl 12 rule 100115),100115,12,100115,12,,PASS,Verifies guardrail does not over-suppress or miss suspicious variant
+Synthetic Edge,lab-host,1,SYN-PS-ORDINARY-ENC,Ordinary PowerShell -EncodedCommand (must stay lvl 0 rule 100130),100130,0,100130,0,,PASS,Verifies guardrail does not over-suppress or miss suspicious variant

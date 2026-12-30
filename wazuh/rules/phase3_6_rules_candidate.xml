@@ -1,0 +1,215 @@
+<!--
+  CANDIDATE Custom Wazuh rules for replayed historical Sysmon JSONL events (Phase 3.6).
+  Rule ID range: 100100 - 100199
+
+  STATUS: Deployed live in Phase 3.6A as /var/ossec/etc/rules/local_sysmon_replay_rules.xml
+          and validated end-to-end across Phases E2, E3, and E7.
+
+  Changes vs Phase 2/3.5 (local_sysmon_replay_rules.xml):
+  - Proposal 1: Added 100116 (CSRSS boot call trace) and 100118 (wininit boot call trace) at level 3.
+  - Proposal 2: Added 100117 (dbgcore/dbghelp/comsvcs DLL in CallTrace) at level 12 (T1003.001).
+  - Proposal 5: Added 100119 (PowerShell LSASS limited-read without dump DLLs) at level 8 (T1003.001 review).
+  - Proposal 6: Added 100130-100135 (Event ID 1 behavior-based credential-dumping & supplementary binary rules).
+  - Proposal 7: Added 100140 & 100142 (Event ID 11 LSASS/Dumpert .dmp creation) at level 10 (T1003.001).
+
+  Deferred (NOT implemented):
+  - Proposal 3 (broad GrantedAccess expansion / bitwise mask check in Python).
+  - Proposal 4 (lowering baseline rule 100113; kept at level 3 for academic visibility).
+  - Proposal 8 (Event ID 13 registry rules).
+  - Proposal 9 (SOAR incident correlation).
+  - Proposal 10 (additional Event ID coverage: EID 3/4/16).
+-->
+
+<group name="sysmon_replay,windows_replay,">
+
+  <!-- Base rule: replayed Microsoft-Windows-Sysmon/Operational JSON events -->
+  <rule id="100100" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="win.system.channel">^Microsoft-Windows-Sysmon/Operational$</field>
+    <field name="win.system.providerName">^Microsoft-Windows-Sysmon$</field>
+    <description>Sysmon Replay - Microsoft-Windows-Sysmon/Operational JSON event</description>
+  </rule>
+
+  <!-- ==================== Event ID 10: ProcessAccess ==================== -->
+  <rule id="100110" level="0">
+    <if_sid>100100</if_sid>
+    <field name="win.system.eventID">^10$</field>
+    <description>Sysmon Replay - Event 10: ProcessAccess $(win.eventdata.sourceImage) -> $(win.eventdata.targetImage)</description>
+    <group>sysmon_replay_eid10,</group>
+  </rule>
+
+  <!-- Event ID 10 targeting LSASS (default low-severity informational baseline) -->
+  <rule id="100112" level="3">
+    <if_sid>100110</if_sid>
+    <field name="win.eventdata.targetImage" type="pcre2">(?i)\\lsass\.exe$</field>
+    <description>Sysmon Replay - Event 10: LSASS accessed by $(win.eventdata.sourceImage) (access $(win.eventdata.grantedAccess))</description>
+    <group>sysmon_replay_lsass,</group>
+  </rule>
+
+  <!-- Routine OS process accessing LSASS with limited/typical rights (kept level 3 per Proposal 4 deferral) -->
+  <rule id="100113" level="3">
+    <if_sid>100112</if_sid>
+    <field name="win.eventdata.sourceImage" type="pcre2">(?i)^C:\\Windows\\system32\\(svchost|services|wininit|csrss)\.exe$</field>
+    <field name="win.eventdata.grantedAccess" type="pcre2">(?i)^0x(1400|1000|100000|1000000)$</field>
+    <description>Sysmon Replay - Event 10: Routine OS LSASS access by $(win.eventdata.sourceImage) ($(win.eventdata.grantedAccess))</description>
+    <group>sysmon_replay_lsass_routine,</group>
+  </rule>
+
+  <!-- Dual-use or atypical system process accessing LSASS with high/read rights -->
+  <rule id="100114" level="7">
+    <if_sid>100112</if_sid>
+    <field name="win.eventdata.sourceImage" type="pcre2">(?i)^C:\\Windows\\system32\\(taskmgr|wininit|csrss|svchost|services)\.exe$</field>
+    <field name="win.eventdata.grantedAccess" type="pcre2">(?i)^0x(1fffff|1410|1010|1438|143a|40)$</field>
+    <description>Sysmon Replay - Event 10: Elevated/dual-use LSASS access by $(win.eventdata.sourceImage) ($(win.eventdata.grantedAccess)) - analyst review</description>
+    <group>sysmon_replay_lsass_review,</group>
+  </rule>
+
+  <!-- Proposal 2: Escalate LSASS access when CallTrace includes memory dump DLLs (placed BEFORE 100116/100118) -->
+  <rule id="100117" level="12">
+    <if_sid>100114</if_sid>
+    <field name="win.eventdata.callTrace" type="pcre2">(?i)(dbgcore|dbghelp|comsvcs)\.dll</field>
+    <description>Sysmon Replay - Event 10: LSASS access with memory-dump DLL in CallTrace by $(win.eventdata.sourceImage) ($(win.eventdata.grantedAccess))</description>
+    <mitre>
+      <id>T1003.001</id>
+    </mitre>
+    <group>sysmon_replay_lsass_suspicious,credential_access,</group>
+  </rule>
+
+  <!-- Proposal 1: Routine CSRSS subsystem registration of LSASS (requires basesrv.dll + CSRSRV.dll, no dump DLLs) -->
+  <rule id="100116" level="3">
+    <if_sid>100114</if_sid>
+    <field name="win.eventdata.sourceImage" type="pcre2">(?i)^C:\\Windows\\system32\\csrss\.exe$</field>
+    <field name="win.eventdata.callTrace" type="pcre2">(?i)\\basesrv\.DLL\+.*\\CSRSRV\.dll\+</field>
+    <field name="win.eventdata.callTrace" type="pcre2" negate="yes">(?i)((dbgcore|dbghelp|comsvcs)\.dll|UNKNOWN\()</field>
+    <description>Sysmon Replay - Event 10: Routine CSRSS subsystem registration of LSASS ($(win.eventdata.grantedAccess))</description>
+    <group>sysmon_replay_lsass_routine,</group>
+  </rule>
+
+  <!-- Proposal 1: Routine wininit.exe boot-time LSASS handle (requires wininit.exe call frames, no dump DLLs or UNKNOWN) -->
+  <rule id="100118" level="3">
+    <if_sid>100114</if_sid>
+    <field name="win.eventdata.sourceImage" type="pcre2">(?i)^C:\\Windows\\system32\\wininit\.exe$</field>
+    <field name="win.eventdata.callTrace" type="pcre2">(?i)^C:\\Windows\\SYSTEM32\\ntdll\.dll\+[0-9a-f]+\|C:\\Windows\\System32\\KERNELBASE\.dll\+[0-9a-f]+\|.*\\wininit\.exe\+</field>
+    <field name="win.eventdata.callTrace" type="pcre2" negate="yes">(?i)((dbgcore|dbghelp|comsvcs)\.dll|UNKNOWN\()</field>
+    <description>Sysmon Replay - Event 10: Routine wininit.exe boot-time LSASS initialization ($(win.eventdata.grantedAccess))</description>
+    <group>sysmon_replay_lsass_routine,</group>
+  </rule>
+
+  <!-- Suspicious non-routine process accessing LSASS with read/all-access rights -->
+  <rule id="100115" level="12">
+    <if_sid>100112</if_sid>
+    <field name="win.eventdata.sourceImage" type="pcre2" negate="yes">(?i)^C:\\Windows\\system32\\(taskmgr|wininit|csrss|svchost|services)\.exe$</field>
+    <field name="win.eventdata.grantedAccess" type="pcre2">(?i)^0x(1fffff|1410|1010|1438|143a|40)$</field>
+    <description>Sysmon Replay - Event 10: Suspicious LSASS access by $(win.eventdata.sourceImage) ($(win.eventdata.grantedAccess)) - possible credential dumping</description>
+    <mitre>
+      <id>T1003.001</id>
+    </mitre>
+    <group>sysmon_replay_lsass_suspicious,credential_access,</group>
+  </rule>
+
+  <!-- Proposal 5: PowerShell LSASS read without 0x1fffff or dump DLLs -> analyst review (level 8, NOT suppressed) -->
+  <rule id="100119" level="8">
+    <if_sid>100115</if_sid>
+    <field name="win.eventdata.sourceImage" type="pcre2">(?i)^C:\\Windows\\System32\\WindowsPowerShell\\v1\.0\\powershell\.exe$</field>
+    <field name="win.eventdata.grantedAccess" type="pcre2">(?i)^0x(1410|1010|1438|143a|40)$</field>
+    <field name="win.eventdata.callTrace" type="pcre2" negate="yes">(?i)(dbgcore|dbghelp|comsvcs)\.dll</field>
+    <description>Sysmon Replay - Event 10: PowerShell LSASS read access ($(win.eventdata.grantedAccess)) without dump DLLs - analyst review</description>
+    <mitre>
+      <id>T1003.001</id>
+    </mitre>
+    <group>sysmon_replay_lsass_review,credential_access,</group>
+  </rule>
+
+  <!-- ==================== Event ID 8: CreateRemoteThread ==================== -->
+  <rule id="100120" level="0">
+    <if_sid>100100</if_sid>
+    <field name="win.system.eventID">^8$</field>
+    <description>Sysmon Replay - Event 8: CreateRemoteThread $(win.eventdata.sourceImage) -> $(win.eventdata.targetImage)</description>
+    <group>sysmon_replay_eid8,</group>
+  </rule>
+
+  <!-- Event ID 8 (CreateRemoteThread) targeting LSASS -->
+  <rule id="100122" level="12">
+    <if_sid>100120</if_sid>
+    <field name="win.eventdata.targetImage" type="pcre2">(?i)\\lsass\.exe$</field>
+    <description>Sysmon Replay - Event 8: Remote thread created in LSASS by $(win.eventdata.sourceImage) (StartModule: $(win.eventdata.startModule), StartFunction: $(win.eventdata.startFunction))</description>
+    <mitre>
+      <id>T1003.001</id>
+      <id>T1055</id>
+    </mitre>
+    <group>sysmon_replay_eid8_lsass,process_injection,</group>
+  </rule>
+
+  <!-- ==================== Event ID 1: ProcessCreate (Proposal 6) ==================== -->
+  <rule id="100130" level="0">
+    <if_sid>100100</if_sid>
+    <field name="win.system.eventID">^1$</field>
+    <description>Sysmon Replay - Event 1: ProcessCreate $(win.eventdata.image)</description>
+    <group>sysmon_replay_eid1,</group>
+  </rule>
+
+  <!-- High-confidence behavior-based credential dumping command lines -->
+  <rule id="100132" level="12">
+    <if_sid>100130</if_sid>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(sekurlsa::|comsvcs\.dll[\s,"']+minidump|-ma\s+lsass|lsass(?:\.exe)?\s+-ma|pypykatz\s+(?:live|lsa|registry))</field>
+    <description>Sysmon Replay - Event 1: Credential dumping command line detected ($(win.eventdata.image))</description>
+    <mitre>
+      <id>T1003.001</id>
+    </mitre>
+    <group>sysmon_replay_eid1_creddump,credential_access,</group>
+  </rule>
+
+  <!-- Supplementary: known credential-dumping executable image names (e.g. wce.exe, Outflank-Dumpert.exe) -->
+  <rule id="100133" level="10">
+    <if_sid>100130</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\(mimikatz|procdump(?:64)?|outflank-dumpert|dumpert|wce)\.exe$</field>
+    <description>Sysmon Replay - Event 1: Known credential-dumping tool binary executed ($(win.eventdata.image))</description>
+    <mitre>
+      <id>T1003.001</id>
+    </mitre>
+    <group>sysmon_replay_eid1_tool,credential_access,</group>
+  </rule>
+
+  <!-- Supplementary: renamed credential-dumping binaries via PE OriginalFileName (e.g. notprocdump64.exe) -->
+  <rule id="100134" level="10">
+    <if_sid>100130</if_sid>
+    <field name="win.eventdata.originalFileName" type="pcre2">(?i)^(procdump(?:64)?|mimikatz|wce)(?:\.exe)?$</field>
+    <description>Sysmon Replay - Event 1: Binary with credential-dumping OriginalFileName ($(win.eventdata.originalFileName)) executed as $(win.eventdata.image)</description>
+    <mitre>
+      <id>T1003.001</id>
+    </mitre>
+    <group>sysmon_replay_eid1_tool,credential_access,</group>
+  </rule>
+
+  <!-- Supplementary: shell wrapper launching wce.exe -o or Outflank-Dumpert.exe (excludes Test-Path/del/Remove-Item) -->
+  <rule id="100135" level="8">
+    <if_sid>100130</if_sid>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(wce\.exe\s+-o\b|outflank-dumpert\.exe\b)</field>
+    <field name="win.eventdata.commandLine" type="pcre2" negate="yes">(?i)(test-path|invoke-webrequest|remove-item|\bdel\s+)</field>
+    <description>Sysmon Replay - Event 1: Wrapper command invoking credential-dumping tool ($(win.eventdata.image))</description>
+    <mitre>
+      <id>T1003.001</id>
+    </mitre>
+    <group>sysmon_replay_eid1_wrapper,credential_access,</group>
+  </rule>
+
+  <!-- ==================== Event ID 11: FileCreate (Proposal 7) ==================== -->
+  <rule id="100140" level="0">
+    <if_sid>100100</if_sid>
+    <field name="win.system.eventID">^11$</field>
+    <description>Sysmon Replay - Event 11: FileCreate $(win.eventdata.targetFilename)</description>
+    <group>sysmon_replay_eid11,</group>
+  </rule>
+
+  <!-- LSASS / Dumpert memory dump artifact created on disk -->
+  <rule id="100142" level="10">
+    <if_sid>100140</if_sid>
+    <field name="win.eventdata.targetFilename" type="pcre2">(?i)\\(lsass[^\\]*|dumpert[^\\]*)\.dmp$</field>
+    <description>Sysmon Replay - Event 11: Possible LSASS memory dump file created ($(win.eventdata.targetFilename)) by $(win.eventdata.image)</description>
+    <mitre>
+      <id>T1003.001</id>
+    </mitre>
+    <group>sysmon_replay_eid11_dump,credential_access,</group>
+  </rule>
+
+</group>
